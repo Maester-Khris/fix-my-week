@@ -1,6 +1,8 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import type { Proposal, ProposalAction } from "../../../shared/types";
 import { dayAndTime } from "../dates";
+import { AgentHeader, type AgentStatus } from "./AgentHeader";
+import { AgentTimeline, type TimelineMessage } from "./AgentTimeline";
 import { reducedMotion } from "./DayList";
 
 export type Busy = "toggle" | "checkin" | "decide" | null;
@@ -9,6 +11,7 @@ export type ChatMessage =
   | { id: string; kind: "user"; text: string }
   | { id: string; kind: "agent"; text: string; thinking?: boolean }
   | { id: string; kind: "error"; text: string }
+  | TimelineMessage
   | {
       id: string;
       kind: "proposal";
@@ -17,9 +20,16 @@ export type ChatMessage =
       oldTitles: Record<string, string>;
     };
 
+const SUGGESTED_PROMPTS = [
+  "How's my week looking?",
+  "Who else recovered like me?",
+  "What would you move?",
+] as const;
+
 interface Props {
   selectedGoalTitle: string;
   activeProposalId: string | null;
+  agentStatus: AgentStatus;
   busy: Busy;
   capped: boolean;
   starting: boolean;
@@ -35,6 +45,7 @@ interface Props {
 export function AgentChat({
   selectedGoalTitle,
   activeProposalId,
+  agentStatus,
   busy,
   capped,
   starting,
@@ -53,7 +64,7 @@ export function AgentChat({
     const el = chatLogRef.current;
     if (!el) return;
     el.scrollTo({ top: el.scrollHeight, behavior: reducedMotion() ? "auto" : "smooth" });
-  }, [messages, mobileOpen]);
+  }, [messages, mobileOpen, busy]);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -64,6 +75,7 @@ export function AgentChat({
   }
 
   const restartNeeded = capped && !activeProposalId;
+  const isWorking = busy === "checkin" || busy === "decide";
 
   return (
     <aside
@@ -72,38 +84,17 @@ export function AgentChat({
         mobileOpen ? "fixed inset-0 z-40 flex h-dvh flex-col bg-white" : "hidden"
       } lg:static lg:z-auto lg:flex lg:h-auto lg:min-h-0 lg:w-[370px] lg:shrink-0 lg:flex-col lg:border-l lg:border-stone-200 lg:bg-white xl:w-[400px]`}
     >
-      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-stone-200 bg-agent-bg/70 px-4 py-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <span
-            aria-hidden="true"
-            className="flex size-8 shrink-0 items-center justify-center rounded-xl bg-agent text-xs font-bold text-white"
-          >
-            AI
-          </span>
-          <div className="min-w-0">
-            <h2 className="truncate text-sm font-bold text-ink">Week agent</h2>
-            <p className="truncate text-xs text-agent">Nothing changes until you approve</p>
-          </div>
-        </div>
-
-        <button
-          type="button"
-          onClick={onCloseMobile}
-          className="rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-ink lg:hidden"
-        >
-          Back to week
-        </button>
-      </div>
+      <AgentHeader status={agentStatus} onCloseMobile={onCloseMobile} />
 
       <div
         ref={chatLogRef}
         role="log"
         aria-live="polite"
         aria-relevant="additions text"
-        className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-bg/55 px-4 py-3.5"
+        className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-bg/55 px-3.5 py-3.5 sm:px-4"
       >
         <div className="flex justify-start">
-          <p className="inline-flex max-w-[90%] items-center gap-2 rounded-2xl rounded-bl-sm border border-indigo-200/70 bg-agent-bg px-3.5 py-2.5 text-sm leading-relaxed text-agent">
+          <p className="inline-flex max-w-[92%] items-center gap-2 rounded-2xl rounded-bl-sm border border-indigo-200/70 bg-agent-bg px-3.5 py-2.5 text-sm leading-relaxed text-agent">
             <span>
               I&apos;m watching &ldquo;{selectedGoalTitle}&rdquo;. Run an agent check-in anytime — nothing changes until
               you approve.
@@ -131,6 +122,18 @@ export function AgentChat({
               >
                 {m.text}
               </p>
+            );
+          }
+
+          if (m.kind === "timeline") {
+            return (
+              <AgentTimeline
+                key={m.id}
+                item={m}
+                activeProposalId={activeProposalId}
+                busy={busy}
+                onDecide={onDecide}
+              />
             );
           }
 
@@ -226,9 +229,10 @@ export function AgentChat({
                       type="button"
                       onClick={() => onDecide("approve")}
                       disabled={busy !== null}
+                      aria-label={busy === "decide" ? "Approve new week (saving)" : "Approve new week"}
                       className="flex-[1.5] rounded-xl bg-primary py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:opacity-60"
                     >
-                      {busy === "decide" ? "Saving..." : "Approve"}
+                      {busy === "decide" ? "Approve new week..." : "Approve new week"}
                     </button>
                   </div>
                 </div>
@@ -236,9 +240,49 @@ export function AgentChat({
             </article>
           );
         })}
+
+        {isWorking && (
+          <div className="flex justify-start">
+            <div
+              role="status"
+              aria-label="ReBound Agent is typing"
+              className="inline-flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-indigo-200/70 bg-agent-bg px-3.5 py-2.5 text-agent"
+            >
+              <span className="sr-only">ReBound Agent is working...</span>
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-agent motion-safe:animate-bounce"
+                style={{ animationDelay: "0ms" }}
+              />
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-agent motion-safe:animate-bounce"
+                style={{ animationDelay: "150ms" }}
+              />
+              <span
+                aria-hidden="true"
+                className="size-1.5 rounded-full bg-agent motion-safe:animate-bounce"
+                style={{ animationDelay: "300ms" }}
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="shrink-0 border-t border-stone-200 bg-white p-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+        <div aria-label="Suggested prompts" className="mb-2.5 flex flex-wrap gap-1.5">
+          {SUGGESTED_PROMPTS.map((prompt) => (
+            <button
+              key={prompt}
+              type="button"
+              onClick={() => onSendMessage(prompt)}
+              className="rounded-full border border-indigo-200 bg-agent-bg/60 px-2.5 py-1 text-[11px] font-semibold text-agent transition hover:border-agent hover:bg-agent-bg"
+            >
+              {prompt}
+            </button>
+          ))}
+        </div>
+
         <button
           type="button"
           onClick={restartNeeded ? onRestart : onCheckIn}
@@ -248,7 +292,7 @@ export function AgentChat({
           }`}
         >
           {busy === "checkin"
-            ? "Looking at your week..."
+            ? "Thinking..."
             : starting
               ? "Setting up your week..."
               : restartNeeded

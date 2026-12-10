@@ -1,12 +1,24 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ProposalAction, State } from "../../shared/types";
 import { api, ApiError, guest } from "./api";
 import type { Busy, ChatMessage } from "./components/AgentChat";
+import type { AgentStatus } from "./components/AgentHeader";
+import type { TimelineMessage } from "./components/AgentTimeline";
+import type { ProposedSlot } from "./components/CalendarView";
 import { Dashboard } from "./components/Dashboard";
 import { reducedMotion } from "./components/DayList";
 import { Landing } from "./components/Landing";
+import { loadProfile } from "./dashboardData";
+import { dayAndTime } from "./dates";
+import { rankPeers } from "./peers";
 
 const NOTHING_MOVED: ReadonlySet<string> = new Set();
+
+const pause = (ms: number): Promise<void> => {
+  const reduced =
+    typeof window !== "undefined" && typeof window.matchMedia === "function" ? reducedMotion() : false;
+  return reduced || ms <= 0 ? Promise.resolve() : new Promise((resolve) => setTimeout(resolve, ms));
+};
 
 let nextMessageId = 1;
 const msgId = (prefix: string): string => `${prefix}-${nextMessageId++}`;
@@ -48,6 +60,8 @@ export function App() {
   const [capped, setCapped] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [sessionKey, setSessionKey] = useState(0);
+  const [agentDone, setAgentDone] = useState(false);
+  const checkInRunRef = useRef(0);
 
   const fail = useCallback((cause: unknown) => {
     if (isGone(cause)) {
@@ -85,7 +99,7 @@ export function App() {
     } catch (cause) {
       fail(cause);
       if (cause instanceof ApiError && cause.status === 429) setCapped(true);
-      if (!isGone(cause) && (kind === "checkin" || kind === "decide")) {
+      if (!isGone(cause) && kind === "decide") {
         setMessages((prev) => [
           ...prev.map((m): ChatMessage => (m.kind === "agent" && m.thinking ? { ...m, thinking: false } : m)),
           { id: msgId("error"), kind: "error", text: messageOf(cause) },
@@ -98,12 +112,15 @@ export function App() {
           .then((fresh) => {
             setState(fresh);
             setMessages((prev) =>
-              prev.map(
-                (m): ChatMessage =>
-                  m.kind === "proposal" && m.status === "pending" && m.proposal.id !== fresh.proposal?.id
-                    ? { ...m, status: "superseded" }
-                    : m,
-              ),
+              prev.map((m): ChatMessage => {
+                if (m.kind === "proposal" && m.status === "pending" && m.proposal.id !== fresh.proposal?.id) {
+                  return { ...m, status: "superseded" };
+                }
+                if (m.kind === "timeline" && m.decision === "pending" && m.proposal?.id !== fresh.proposal?.id) {
+                  return { ...m, decision: "superseded", step: 4 };
+                }
+                return m;
+              }),
             );
           })
           .catch(fail);
@@ -116,11 +133,13 @@ export function App() {
   async function tryIt() {
     setStarting(true);
     setError(null);
+    checkInRunRef.current += 1;
     try {
       const { guestId, ...next } = await api.tryIt();
       guest.set(guestId);
       setMovedIds(NOTHING_MOVED);
       setCapped(false);
+      setAgentDone(false);
       setState(next);
       setMessages(initialMessages(next));
       setSessionKey((k) => k + 1);
@@ -134,37 +153,110 @@ export function App() {
 
   const toggle = (id: string) =>
     run("toggle", async () => {
+      setAgentDone(false);
       setState(await api.toggle(id));
     });
 
   const checkIn = () =>
     run("checkin", async () => {
-      const thinkingId = msgId("agent");
+      if (!state) return;
+      const runId = ++checkInRunRef.current;
+      const timelineId = msgId("timeline");
+      setAgentDone(false);
       setMovedIds(NOTHING_MOVED);
+
+      const doneCount = state.events.filter((e) => e.status === "done").length;
+      const missedCount = state.events.filter((e) => e.status === "missed").length;
+      const progressText = `${doneCount} done, ${missedCount} missed`;
+
+      const profile = loadProfile();
+      const peerNames = rankPeers(profile.interests, [state.goal.title], 3).map((r) => r.peer.name);
+
+      const updateTimeline = (patch: Partial<TimelineMessage>) => {
+        setMessages((prev) =>
+          prev.map((m): ChatMessage => (m.id === timelineId && m.kind === "timeline" ? { ...m, ...patch } : m)),
+        );
+      };
+
       setMessages((prev) => [
-        ...prev,
-        { id: thinkingId, kind: "agent", text: "Looking at your week...", thinking: true },
-      ]);
-      const { message: reply, ...next } = await api.checkIn();
-      setState(next);
-      setMessages((prev) => {
-        const updated: ChatMessage[] = prev.map((m): ChatMessage => {
-          if (m.id === thinkingId && m.kind === "agent") return { ...m, thinking: false };
+        ...prev.map((m): ChatMessage => {
           if (m.kind === "proposal" && m.status === "pending") return { ...m, status: "superseded" };
+          if (m.kind === "timeline" && m.decision === "pending") {
+            return { ...m, decision: "superseded", step: 4 };
+          }
           return m;
+        }),
+        {
+          id: timelineId,
+          kind: "timeline",
+          progressText,
+          peerNames,
+          step: 0,
+          visibleChanges: 0,
+          proposal: null,
+          oldTitles: titlesById(state),
+          replyText: null,
+          errorText: null,
+          decision: "pending",
+        },
+      ]);
+
+      const settledPromise = api.checkIn().then(
+        (value) => ({ ok: true as const, value }),
+        (cause: unknown) => ({ ok: false as const, cause }),
+      );
+
+      await pause(800);
+      if (checkInRunRef.current !== runId) return;
+      updateTimeline({ step: 1 });
+
+      await pause(800);
+      if (checkInRunRef.current !== runId) return;
+      updateTimeline({ step: 2 });
+
+      const settled = await settledPromise;
+      if (checkInRunRef.current !== runId) return;
+      if (!settled.ok) {
+        updateTimeline({
+          errorText: messageOf(settled.cause),
+          decision: "none",
+          step: 4,
         });
-        updated.push({ id: msgId("agent"), kind: "agent", text: reply });
-        if (next.proposal) {
-          updated.push({
-            id: msgId("proposal"),
-            kind: "proposal",
-            proposal: next.proposal,
-            status: "pending",
-            oldTitles: titlesById(next),
-          });
-        }
-        return updated;
+        throw settled.cause;
+      }
+
+      const { message: reply, ...next } = settled.value;
+      setState(next);
+
+      if (!next.proposal || next.proposal.changes.length === 0) {
+        await pause(350);
+        if (checkInRunRef.current !== runId) return;
+        updateTimeline({
+          proposal: null,
+          replyText: reply,
+          decision: "none",
+          step: 4,
+        });
+        setAgentDone(true);
+        return;
+      }
+
+      updateTimeline({
+        proposal: next.proposal,
+        oldTitles: titlesById(next),
+        replyText: reply,
+        visibleChanges: 0,
       });
+
+      for (let i = 1; i <= next.proposal.changes.length; i += 1) {
+        await pause(420);
+        if (checkInRunRef.current !== runId) return;
+        updateTimeline({ visibleChanges: i });
+      }
+
+      await pause(350);
+      if (checkInRunRef.current !== runId) return;
+      updateTimeline({ step: 3 });
     });
 
   const decide = (action: ProposalAction["action"]) =>
@@ -174,10 +266,15 @@ export function App() {
       const next = await api.decide(proposal.id, action);
       if (action === "reject") {
         setState(next);
+        setAgentDone(true);
         setMessages((prev) => [
-          ...prev.map((m): ChatMessage =>
-            m.kind === "proposal" && m.proposal.id === proposal.id ? { ...m, status: "rejected" } : m,
-          ),
+          ...prev.map((m): ChatMessage => {
+            if (m.kind === "proposal" && m.proposal.id === proposal.id) return { ...m, status: "rejected" };
+            if (m.kind === "timeline" && m.proposal?.id === proposal.id) {
+              return { ...m, decision: "rejected", step: 4 };
+            }
+            return m;
+          }),
           { id: msgId("agent"), kind: "agent", text: "Okay, your week stays as it is." },
         ]);
         return;
@@ -194,26 +291,87 @@ export function App() {
       }
       setMovedIds(new Set(proposal.changes.map((c) => c.event_id)));
       setState(next);
+      setAgentDone(true);
       setMessages((prev) => [
-        ...prev.map((m): ChatMessage =>
-          m.kind === "proposal" && m.proposal.id === proposal.id ? { ...m, status: "approved" } : m,
-        ),
+        ...prev.map((m): ChatMessage => {
+          if (m.kind === "proposal" && m.proposal.id === proposal.id) return { ...m, status: "approved" };
+          if (m.kind === "timeline" && m.proposal?.id === proposal.id) {
+            return { ...m, decision: "approved", step: 4 };
+          }
+          return m;
+        }),
         { id: msgId("agent"), kind: "agent", text: "Done. Your week is rebuilt." },
       ]);
     });
 
   const sendMessage = (text: string) => {
-    const reply = state?.proposal
-      ? "You have a proposal ready above — tap Approve or Reject, or run another Agent check-in anytime."
-      : capped
-        ? "You've reached the check-in limit for this demo. Start a fresh demo below to run another check-in."
-        : "I rebuild schedules directly from your week. Tap Agent check-in below and I'll propose changes — nothing changes until you approve.";
+    const lower = text.toLowerCase();
+    let reply: string;
+
+    if (state?.proposal) {
+      reply =
+        "You have a proposal ready above — tap Approve new week or Reject, or run another Agent check-in anytime.";
+    } else if (capped) {
+      reply = "You've reached the check-in limit for this demo. Start a fresh demo below to run another check-in.";
+    } else if (lower.includes("how") || lower.includes("week") || lower.includes("progress")) {
+      const events = state?.events ?? [];
+      const done = events.filter((e) => e.status === "done").length;
+      const missed = events.filter((e) => e.status === "missed").length;
+      const upcoming = events.filter((e) => e.status === "planned").length;
+      reply = `You have ${done} done, ${missed} missed, and ${upcoming} upcoming sessions for "${state?.goal.title}". Tap Agent check-in below to propose moving missed sessions to open days.`;
+    } else if (lower.includes("who") || lower.includes("people") || lower.includes("like me") || lower.includes("recover")) {
+      const peers = rankPeers(loadProfile().interests, state ? [state.goal.title] : [], 2);
+      const summary = peers.map((p) => `${p.peer.name} (${p.peer.goal})`).join(" and ");
+      reply = `Seeded examples like ${summary} got back on track by spacing sessions across open days instead of cramming.`;
+    } else if (lower.includes("move") || lower.includes("rebuild")) {
+      const missed = (state?.events ?? []).filter((e) => e.status === "missed");
+      reply =
+        missed.length > 0
+          ? `I see ${missed.length} missed session${missed.length === 1 ? "" : "s"} (${missed
+              .map((e) => `${e.title} on ${dayAndTime(e.startsAt)}`)
+              .join(", ")}). Tap Agent check-in below and I'll propose open slots — nothing changes until you approve.`
+          : "You have no missed sessions right now. Tap Agent check-in anytime to check your schedule.";
+    } else {
+      reply =
+        "I rebuild schedules directly from your week. Tap Agent check-in below and I'll propose changes — nothing changes until you approve.";
+    }
+
     setMessages((prev) => [
       ...prev,
       { id: msgId("user"), kind: "user", text },
       { id: msgId("agent"), kind: "agent", text: reply },
     ]);
   };
+
+  const proposedSlots = useMemo<ProposedSlot[]>(() => {
+    if (!state?.proposal) return [];
+    const proposalId = state.proposal.id;
+    const liveTimeline = [...messages]
+      .reverse()
+      .find(
+        (m): m is TimelineMessage =>
+          m.kind === "timeline" && m.proposal?.id === proposalId && m.decision === "pending",
+      );
+    const changes =
+      liveTimeline && liveTimeline.step < 3
+        ? state.proposal.changes.slice(0, liveTimeline.visibleChanges)
+        : state.proposal.changes;
+    return changes.map((c) => ({
+      eventId: c.event_id,
+      title: c.title,
+      from: c.from,
+      to: c.to,
+    }));
+  }, [state?.proposal, messages]);
+
+  const agentStatus: AgentStatus =
+    busy === "checkin" || busy === "decide"
+      ? "thinking"
+      : state?.proposal
+        ? "waiting"
+        : agentDone
+          ? "done"
+          : "watching";
 
   if (loading) {
     return (
@@ -247,6 +405,8 @@ export function App() {
     <Dashboard
       key={sessionKey}
       state={state}
+      agentStatus={agentStatus}
+      proposedSlots={proposedSlots}
       busy={busy}
       error={error}
       movedIds={movedIds}
