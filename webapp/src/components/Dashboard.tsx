@@ -16,6 +16,8 @@ import {
 import { dateInputToIso, offsetDateKey, toLocalDateKey } from "../dates";
 import { PEERS, rankPeers, takeRankedPeers } from "../peers";
 import { AgentChat, type Busy, type ChatMessage } from "./AgentChat";
+import type { AgentStatus } from "./AgentHeader";
+import { CalendarView, type ProposedSlot } from "./CalendarView";
 import { DayList } from "./DayList";
 import { GoalsSection, type NewGoalInput } from "./GoalsSection";
 import { IntegrationsPage } from "./IntegrationsPage";
@@ -30,6 +32,8 @@ import { StepsTracker } from "./StepsTracker";
 
 interface Props {
   state: State;
+  agentStatus: AgentStatus;
+  proposedSlots: readonly ProposedSlot[];
   busy: Busy;
   error: string | null;
   movedIds: ReadonlySet<string>;
@@ -44,6 +48,7 @@ interface Props {
 }
 
 const EMPTY_MOVED: ReadonlySet<string> = new Set();
+const EMPTY_PROPOSED: readonly ProposedSlot[] = [];
 
 function sortByStart(events: SessionEvent[]): SessionEvent[] {
   return [...events].sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
@@ -56,6 +61,8 @@ function toggleLocalEvent(event: SessionEvent): SessionEvent {
 
 export function Dashboard({
   state,
+  agentStatus,
+  proposedSlots,
   busy,
   error,
   movedIds,
@@ -76,6 +83,7 @@ export function Dashboard({
   const [profile, setProfile] = useState<ProfileData>(loadProfile);
   const [integrations, setIntegrations] = useState<IntegrationsData>(loadIntegrations);
   const [peerOffset, setPeerOffset] = useState(0);
+  const [sessionView, setSessionView] = useState<"calendar" | "list">("calendar");
 
   const [showLogProgress, setShowLogProgress] = useState(false);
   const [logTitle, setLogTitle] = useState("");
@@ -383,7 +391,7 @@ export function Dashboard({
               onSelectGoal={handleSelectGoal}
             />
 
-            <div className="grid gap-4 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+            <div className="grid gap-4 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:grid-cols-1 xl:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
               <div className="min-w-0 space-y-4">
                 <GoalsSection
                   goals={allGoals}
@@ -411,14 +419,49 @@ export function Dashboard({
                             : `Sessions · ${activeEntry.goal.title}`}
                       </h2>
                       {activeEntry.trackingType === "sessions" && (
-                        <button
-                          type="button"
-                          onClick={() => setShowLogProgress((open) => !open)}
-                          aria-expanded={showLogProgress}
-                          className="rounded-xl bg-primary px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-teal-800"
-                        >
-                          {showLogProgress ? "Close" : "Log progress"}
-                        </button>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <div
+                            role="tablist"
+                            aria-label="Session view"
+                            className="inline-flex rounded-xl border border-stone-200 bg-white p-0.5 shadow-2xs"
+                          >
+                            <button
+                              type="button"
+                              role="tab"
+                              aria-selected={sessionView === "list"}
+                              onClick={() => setSessionView("list")}
+                              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                                sessionView === "list"
+                                  ? "bg-primary text-white"
+                                  : "text-stone-600 hover:text-ink"
+                              }`}
+                            >
+                              List
+                            </button>
+                            <button
+                              type="button"
+                              role="tab"
+                              aria-selected={sessionView === "calendar"}
+                              onClick={() => setSessionView("calendar")}
+                              className={`rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                                sessionView === "calendar"
+                                  ? "bg-primary text-white"
+                                  : "text-stone-600 hover:text-ink"
+                              }`}
+                            >
+                              Calendar
+                            </button>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => setShowLogProgress((open) => !open)}
+                            aria-expanded={showLogProgress}
+                            className="rounded-xl bg-primary px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-teal-800"
+                          >
+                            {showLogProgress ? "Close" : "Log progress"}
+                          </button>
+                        </div>
                       )}
                     </div>
 
@@ -498,6 +541,15 @@ export function Dashboard({
                         onToggleStep={handleToggleStep}
                         onRemoveStep={handleRemoveStep}
                       />
+                    ) : sessionView === "calendar" ? (
+                      <CalendarView
+                        key={activeEntry.goal.id}
+                        events={activeEntry.events}
+                        proposedSlots={activeEntry.isPrimary ? proposedSlots : EMPTY_PROPOSED}
+                        movedIds={activeEntry.isPrimary ? movedIds : EMPTY_MOVED}
+                        disabled={busy !== null}
+                        onToggle={handleToggle}
+                      />
                     ) : activeEntry.events.length > 0 ? (
                       <DayList
                         key={activeEntry.goal.id}
@@ -535,6 +587,7 @@ export function Dashboard({
         <AgentChat
           selectedGoalTitle={activeEntry.goal.title}
           activeProposalId={state.proposal?.id ?? null}
+          agentStatus={agentStatus}
           busy={busy}
           capped={capped}
           starting={starting}
