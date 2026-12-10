@@ -14,7 +14,7 @@ import {
   type TrackedGoal,
 } from "../dashboardData";
 import { dateInputToIso, offsetDateKey, toLocalDateKey } from "../dates";
-import { rankPeers } from "../peers";
+import { PEERS, rankPeers, takeRankedPeers } from "../peers";
 import { AgentChat, type Busy, type ChatMessage } from "./AgentChat";
 import { DayList } from "./DayList";
 import { GoalsSection, type NewGoalInput } from "./GoalsSection";
@@ -75,6 +75,7 @@ export function Dashboard({
   const [goalReminders, setGoalReminders] = useState<GoalReminder[]>([]);
   const [profile, setProfile] = useState<ProfileData>(loadProfile);
   const [integrations, setIntegrations] = useState<IntegrationsData>(loadIntegrations);
+  const [peerOffset, setPeerOffset] = useState(0);
 
   const [showLogProgress, setShowLogProgress] = useState(false);
   const [logTitle, setLogTitle] = useState("");
@@ -112,10 +113,11 @@ export function Dashboard({
       rankPeers(
         profile.interests,
         allGoals.map((g) => g.goal.title),
-        3,
+        PEERS.length,
       ),
     [profile.interests, allGoals],
   );
+  const visiblePeers = useMemo(() => takeRankedPeers(rankedPeers, peerOffset, 3), [rankedPeers, peerOffset]);
 
   const activeGoalReminders = useMemo(
     () => goalReminders.filter((r) => r.goalId === activeEntry.goal.id),
@@ -267,6 +269,12 @@ export function Dashboard({
   function handleUpdateProfile(next: ProfileData) {
     setProfile(next);
     saveProfile(next);
+    setPeerOffset(0);
+  }
+
+  function handleRefreshPeers() {
+    if (rankedPeers.length <= 3) return;
+    setPeerOffset((prev) => (prev + 3) % rankedPeers.length);
   }
 
   function handleSavePhone(phone: string) {
@@ -285,33 +293,17 @@ export function Dashboard({
   }
 
   return (
-    <div className="flex min-h-dvh flex-col overflow-x-hidden bg-bg text-ink lg:h-dvh lg:overflow-hidden">
-      <header className="shrink-0 border-b border-stone-200 bg-white/95 backdrop-blur-sm">
+    <div className="flex min-h-dvh flex-col overflow-x-hidden bg-bg text-ink lg:h-dvh lg:flex-row lg:overflow-hidden">
+      <header className="shrink-0 border-b border-stone-200 bg-white/95 backdrop-blur-sm lg:hidden">
         <div className="flex h-13 items-center justify-between gap-2 px-3.5 sm:px-6">
-          <div className="flex min-w-0 items-center gap-4">
-            <div className="flex min-w-0 items-center gap-2">
-              <span
-                aria-hidden="true"
-                className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-primary text-white"
-              >
-                <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="3">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                </svg>
-              </span>
-              <span className="truncate font-bold tracking-tight text-ink">Fix my week</span>
-            </div>
-
-            <div className="hidden md:block">
-              <Nav activeTab={activeTab} onChange={setActiveTab} />
-            </div>
-          </div>
+          <img src="/logo.svg" alt="Fix my week" className="h-7 w-auto shrink-0" />
 
           <div className="flex shrink-0 items-center gap-2">
             {activeTab === "dashboard" && (
               <button
                 type="button"
                 onClick={() => setMobileChatOpen(true)}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold lg:hidden ${
+                className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold ${
                   state.proposal
                     ? "bg-agent text-white"
                     : "border border-indigo-200 bg-agent-bg text-agent"
@@ -333,42 +325,80 @@ export function Dashboard({
           </div>
         </div>
 
-        <div className="border-t border-stone-100 px-3.5 py-1.5 md:hidden">
-          <Nav activeTab={activeTab} onChange={setActiveTab} />
+        <div className="border-t border-stone-100 px-3.5 py-1.5 sm:px-6">
+          <Nav activeTab={activeTab} onChange={setActiveTab} variant="mobile" />
         </div>
       </header>
 
-      <div className="flex min-h-0 flex-1 flex-col lg:flex-row">
-        <main className="min-h-0 min-w-0 flex-1 lg:overflow-y-auto">
-          {activeTab === "integrations" ? (
-            <IntegrationsPage integrations={integrations} onSavePhone={handleSavePhone} />
-          ) : activeTab === "profile" ? (
-            <ProfilePage profile={profile} peers={rankedPeers} onChangeProfile={handleUpdateProfile} />
-          ) : (
-            <div className="mx-auto flex w-full max-w-6xl flex-col gap-3.5 px-3.5 pt-3.5 pb-24 sm:px-6 lg:pb-6">
-              <OverviewCard entry={activeEntry} reminders={state.reminders} />
+      <aside
+        aria-label="Sidebar"
+        className="hidden lg:flex lg:w-56 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-stone-200 lg:bg-white"
+      >
+        <div className="flex flex-col gap-5 p-4">
+          <div className="px-1 pt-1">
+            <img src="/logo.svg" alt="Fix my week" className="h-8 w-auto" />
+          </div>
+          <Nav activeTab={activeTab} onChange={setActiveTab} variant="sidebar" />
+        </div>
 
-              <StatsRow
-                stats={dashboardStats}
-                selectedGoalId={activeEntry.goal.id}
-                onSelectGoal={handleSelectGoal}
-              />
+        <div className="border-t border-stone-200 p-4">
+          <button
+            type="button"
+            onClick={onRestart}
+            disabled={busy !== null || starting}
+            className="flex w-full items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-600 transition hover:border-stone-300 hover:text-ink disabled:opacity-60"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="size-3.5 shrink-0"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              aria-hidden="true"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5" />
+            </svg>
+            <span>{starting ? "Resetting..." : "Reset demo"}</span>
+          </button>
+        </div>
+      </aside>
 
-              <div className="grid gap-4 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
-                <div className="min-w-0 space-y-4">
-                  <GoalsSection
-                    goals={allGoals}
-                    selectedGoalId={activeEntry.goal.id}
-                    onSelectGoal={handleSelectGoal}
-                    onCreateGoal={handleCreateGoal}
-                  />
+      <main className="min-h-0 min-w-0 flex-1 lg:overflow-y-auto">
+        {activeTab === "integrations" ? (
+          <IntegrationsPage integrations={integrations} onSavePhone={handleSavePhone} />
+        ) : activeTab === "profile" ? (
+          <ProfilePage
+            profile={profile}
+            peers={visiblePeers}
+            onChangeProfile={handleUpdateProfile}
+            onRefreshPeers={handleRefreshPeers}
+          />
+        ) : (
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-3.5 px-3.5 pt-3.5 pb-24 sm:px-6 lg:pb-6">
+            <OverviewCard entry={activeEntry} reminders={state.reminders} />
 
-                  <PeopleLikeYouCard
-                    peers={rankedPeers}
-                    compact
-                    onOpenProfile={() => setActiveTab("profile")}
-                  />
-                </div>
+            <StatsRow
+              stats={dashboardStats}
+              selectedGoalId={activeEntry.goal.id}
+              onSelectGoal={handleSelectGoal}
+            />
+
+            <div className="grid gap-4 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+              <div className="min-w-0 space-y-4">
+                <GoalsSection
+                  goals={allGoals}
+                  selectedGoalId={activeEntry.goal.id}
+                  onSelectGoal={handleSelectGoal}
+                  onCreateGoal={handleCreateGoal}
+                />
+
+                <PeopleLikeYouCard
+                  peers={visiblePeers}
+                  compact
+                  onOpenProfile={() => setActiveTab("profile")}
+                  onRefresh={handleRefreshPeers}
+                />
+              </div>
 
                 <div className="min-w-0 space-y-4">
                   <section aria-labelledby="tracker-heading" className="space-y-2.5">
@@ -501,23 +531,22 @@ export function Dashboard({
           )}
         </main>
 
-        {activeTab === "dashboard" && (
-          <AgentChat
-            selectedGoalTitle={activeEntry.goal.title}
-            activeProposalId={state.proposal?.id ?? null}
-            busy={busy}
-            capped={capped}
-            starting={starting}
-            messages={messages}
-            mobileOpen={mobileChatOpen}
-            onCloseMobile={() => setMobileChatOpen(false)}
-            onCheckIn={onCheckIn}
-            onRestart={onRestart}
-            onDecide={handleDecideClick}
-            onSendMessage={onSendMessage}
-          />
-        )}
-      </div>
+      {activeTab === "dashboard" && (
+        <AgentChat
+          selectedGoalTitle={activeEntry.goal.title}
+          activeProposalId={state.proposal?.id ?? null}
+          busy={busy}
+          capped={capped}
+          starting={starting}
+          messages={messages}
+          mobileOpen={mobileChatOpen}
+          onCloseMobile={() => setMobileChatOpen(false)}
+          onCheckIn={onCheckIn}
+          onRestart={onRestart}
+          onDecide={handleDecideClick}
+          onSendMessage={onSendMessage}
+        />
+      )}
 
       {activeTab === "dashboard" && !mobileChatOpen && (
         <div className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 bg-bg/95 px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom))] backdrop-blur-sm lg:hidden">

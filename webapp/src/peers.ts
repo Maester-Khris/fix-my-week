@@ -129,3 +129,9 @@ export function rankPeers(
       score,
     }));
 }
+
+export function takeRankedPeers(ranked: readonly RankedPeer[], offset: number, count = 3): RankedPeer[] {
+  if (ranked.length <= count) return [...ranked];
+  const start = ((offset % ranked.length) + ranked.length) % ranked.length;
+  return Array.from({ length: count }, (_, i) => ranked[(start + i) % ranked.length]);
+}

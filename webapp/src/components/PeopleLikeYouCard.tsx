@@ -4,9 +4,10 @@ interface Props {
   peers: RankedPeer[];
   compact?: boolean;
   onOpenProfile?: () => void;
+  onRefresh?: () => void;
 }
 
-export function PeopleLikeYouCard({ peers, compact = false, onOpenProfile }: Props) {
+export function PeopleLikeYouCard({ peers, compact = false, onOpenProfile, onRefresh }: Props) {
   return (
     <section
       aria-labelledby={compact ? "people-dashboard-heading" : "people-profile-heading"}
@@ -22,14 +23,27 @@ export function PeopleLikeYouCard({ peers, compact = false, onOpenProfile }: Pro
           </h2>
           <p className="text-[11px] text-stone-500">Example people (seeded for the demo)</p>
         </div>
-        {onOpenProfile && (
-          <button
-            type="button"
-            onClick={onOpenProfile}
-            className="text-xs font-semibold text-primary hover:underline"
-          >
-            Edit interests →
-          </button>
+        {(onRefresh || onOpenProfile) && (
+          <div className="flex items-center gap-2">
+            {onRefresh && (
+              <button
+                type="button"
+                onClick={onRefresh}
+                className="rounded-lg border border-stone-200 bg-bg px-2.5 py-1 text-xs font-semibold text-stone-700 transition hover:border-stone-300 hover:text-ink"
+              >
+                Refresh
+              </button>
+            )}
+            {onOpenProfile && (
+              <button
+                type="button"
+                onClick={onOpenProfile}
+                className="text-xs font-semibold text-primary hover:underline"
+              >
+                Edit interests →
+              </button>
+            )}
+          </div>
         )}
       </div>
 
