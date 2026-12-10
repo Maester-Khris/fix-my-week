@@ -51,6 +51,9 @@ export function createMockApi(): Api {
   const sorted = (events: SessionEvent[]) => [...events].sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt));
 
   return {
+    async me() {
+      return this.getState();
+    },
     async tryIt() {
       await wait(400);
       state = seed();

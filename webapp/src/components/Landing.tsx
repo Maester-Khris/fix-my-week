@@ -2,6 +2,7 @@ interface Props {
   busy: boolean;
   error: string | null;
   onTry: () => void;
+  onSignIn?: () => void;
 }
 
 const STEPS = [
@@ -28,7 +29,7 @@ const STEPS = [
   },
 ] as const;
 
-export function Landing({ busy, error, onTry }: Props) {
+export function Landing({ busy, error, onTry, onSignIn }: Props) {
   return (
     <div className="flex min-h-dvh flex-col bg-bg text-ink">
       <header className="sticky top-0 z-20 border-b border-stone-200/80 bg-bg/90 backdrop-blur-sm">
@@ -94,6 +95,17 @@ export function Landing({ busy, error, onTry }: Props) {
                   <p>Nothing changes until you approve.</p>
                 </div>
               </div>
+
+              {onSignIn && (
+                <button
+                  type="button"
+                  onClick={onSignIn}
+                  disabled={busy}
+                  className="w-full rounded-xl border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-stone-50 disabled:opacity-60 sm:w-auto"
+                >
+                  Sign in with Google
+                </button>
+              )}
 
               {error && (
                 <p

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ProposalAction, State } from "../../shared/types";
 import { api, ApiError, guest } from "./api";
+import { accessToken, authEnabled, signInWithGoogle, signOut } from "./auth";
 import type { Busy, ChatMessage } from "./components/AgentChat";
 import type { AgentStatus } from "./components/AgentHeader";
 import type { TimelineMessage } from "./components/AgentTimeline";
@@ -51,7 +52,9 @@ function initialMessages(state: State): ChatMessage[] {
 
 export function App() {
   const [state, setState] = useState<State | null>(null);
-  const [loading, setLoading] = useState(() => guest.get() !== null);
+  // authEnabled: wait for the stored or just-redirected session before choosing a screen.
+  const [loading, setLoading] = useState(() => authEnabled || guest.get() !== null);
+  const [signedIn, setSignedIn] = useState(false);
   const [starting, setStarting] = useState(false);
   const [busy, setBusy] = useState<Busy>(null);
   const [error, setError] = useState<string | null>(null);
@@ -65,6 +68,8 @@ export function App() {
   const fail = useCallback((cause: unknown) => {
     if (isGone(cause)) {
       guest.clear();
+      void signOut();
+      setSignedIn(false);
       setState(null);
       setMessages([]);
       setError("Your demo session ended. Tap Try it to start a new one.");
@@ -93,9 +98,17 @@ export function App() {
   const load = useCallback(() => {
     setLoading(true);
     setError(null);
-    api
-      .getState()
+    accessToken()
+      .then((token) => {
+        setSignedIn(token !== null);
+        if (token) {
+          guest.clear();
+          return api.me();
+        }
+        return guest.get() ? api.getState() : null;
+      })
       .then((loaded) => {
+        if (!loaded) return;
         setState(loaded);
         setMessages(initialMessages(loaded));
         loadHistory();
@@ -105,8 +118,22 @@ export function App() {
   }, [fail, loadHistory]);
 
   useEffect(() => {
-    if (guest.get()) load();
+    if (authEnabled || guest.get()) load();
   }, [load]);
+
+  async function leave() {
+    checkInRunRef.current += 1;
+    await signOut();
+    setSignedIn(false);
+    setState(null);
+    setMessages([]);
+    setError(null);
+  }
+
+  const googleSignIn = () => {
+    setError(null);
+    signInWithGoogle().catch((cause: unknown) => setError(messageOf(cause)));
+  };
 
   async function run(kind: Exclude<Busy, null>, action: () => Promise<void>) {
     setBusy(kind);
@@ -153,6 +180,10 @@ export function App() {
     setError(null);
     checkInRunRef.current += 1;
     try {
+      if (signedIn) {
+        await signOut();
+        setSignedIn(false);
+      }
       const { guestId, ...next } = await api.tryIt();
       guest.set(guestId);
       setMovedIds(NOTHING_MOVED);
@@ -401,7 +432,7 @@ export function App() {
 
   if (!state) {
     // A saved guest whose state failed to load for a passing reason can retry.
-    if (guest.get() && error && !starting) {
+    if ((guest.get() || signedIn) && error && !starting) {
       return (
         <main className="mx-auto flex min-h-dvh max-w-md flex-col items-center justify-center gap-4 px-6 text-center">
           <p role="alert" className="font-medium text-missed">
@@ -416,10 +447,18 @@ export function App() {
         </main>
       );
     }
-    return <Landing busy={starting} error={error} onTry={tryIt} />;
+    return <Landing busy={starting} error={error} onTry={tryIt} onSignIn={authEnabled ? googleSignIn : undefined} />;
   }
 
   return (
+    <>
+      {signedIn && (
+        <div className="flex justify-end border-b border-stone-200 bg-bg px-4 py-1">
+          <button type="button" onClick={leave} className="text-sm font-semibold text-primary hover:underline">
+            Sign out
+          </button>
+        </div>
+      )}
     <Dashboard
       key={sessionKey}
       state={state}
@@ -437,5 +476,6 @@ export function App() {
       onDecide={decide}
       onSendMessage={sendMessage}
     />
+    </>
   );
 }

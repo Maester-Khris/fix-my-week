@@ -1,4 +1,5 @@
 import type { MessageResponse, ProposalAction, State, TryResponse } from "../../shared/types";
+import { accessToken } from "./auth";
 import { createMockApi } from "./mock";
 
 export type ChatResponse = State & { message: string };
@@ -16,6 +17,7 @@ export interface Api {
   getChat(): Promise<ChatHistory>;
   getPeers(): Promise<PeersResponse>;
   tryIt(): Promise<TryResponse>;
+  me(): Promise<State>;
   getState(): Promise<State>;
   toggle(eventId: string): Promise<State>;
   checkIn(): Promise<MessageResponse>;
@@ -42,8 +44,10 @@ export const guest = {
 function createHttpApi(baseUrl: string): Api {
   async function request<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
     const headers: Record<string, string> = {};
+    const token = await accessToken();
     const guestId = guest.get();
-    if (guestId) headers["X-Guest-Id"] = guestId;
+    if (token) headers["Authorization"] = `Bearer ${token}`;
+    else if (guestId) headers["X-Guest-Id"] = guestId;
     if (body !== undefined) headers["Content-Type"] = "application/json";
 
     let response: Response;
@@ -75,6 +79,7 @@ function createHttpApi(baseUrl: string): Api {
     getChat: () => request<ChatHistory>("GET", "/api/chat"),
     getPeers: () => request<PeersResponse>("GET", "/api/peers"),
     tryIt: () => request<TryResponse>("POST", "/api/try"),
+    me: () => request<State>("POST", "/api/me"),
     getState: () => request<State>("GET", "/api/state"),
     toggle: (id) => request<State>("POST", `/api/events/${encodeURIComponent(id)}/check`),
     checkIn: () => request<MessageResponse>("POST", "/api/checkin"),
