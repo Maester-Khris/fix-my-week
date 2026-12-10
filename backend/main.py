@@ -4,6 +4,7 @@ from collections import deque
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from datetime import datetime, time, timedelta
+from functools import lru_cache
 from threading import Lock
 from time import monotonic
 from uuid import UUID
@@ -24,6 +25,7 @@ from core import (
     current_owner,
     load_state,
 )
+from embeddings import embed, profile_text
 
 log = logging.getLogger(__name__)
 
@@ -31,6 +33,9 @@ RUNS_PER_GUEST = 5
 RUNS_PER_DAY = int(os.environ.get("DAILY_RUN_CAP", "200"))
 RATE_LIMIT_MAX = 60
 RATE_LIMIT_WINDOW = 600.0
+DEMO_BIO = "New runner training for a first 10k."
+DEMO_INTERESTS = ["running"]
+DEMO_GOAL = "Run 10k in 6 weeks"
 
 _rate_hits: dict[tuple[str, str], deque[float]] = {}
 _rate_lock = Lock()
@@ -103,17 +108,33 @@ def demo_sessions(now: datetime) -> list[tuple[str, datetime, str]]:
     return sessions + [(title, at(d), "planned") for d, title in ahead]
 
 
+@lru_cache(maxsize=1)
+def _cached_demo_embedding() -> str:
+    return embed([profile_text(DEMO_BIO, DEMO_INTERESTS, DEMO_GOAL)], timeout=5)[0]
+
+
+def demo_embedding() -> str | None:
+    """None on failure, which is not cached: the guest is still created, just without peers."""
+    try:
+        return _cached_demo_embedding()
+    except Exception:
+        log.exception("could not embed the demo profile")
+        return None
+
+
 @app.post("/api/try", dependencies=[Depends(rate_limit("try"))])
 def try_it() -> TryResponse:
     now = datetime.now(TZ)
+    embedding = demo_embedding()  # before taking a database connection
     with db.pool.connection() as conn, conn.transaction():
         guest_id = conn.execute(
-            "insert into profiles (name, bio) values (%s, %s) returning id",
-            ("Guest", "New runner training for a first 10k."),
+            """insert into profiles (name, bio, interests, embedding)
+               values (%s, %s, %s, %s::vector) returning id""",
+            ("Guest", DEMO_BIO, DEMO_INTERESTS, embedding),
         ).fetchone()["id"]
         goal_id = conn.execute(
             "insert into goals (profile_id, title, target_date) values (%s, %s, %s) returning id",
-            (guest_id, "Run 10k in 6 weeks", now.date() + timedelta(weeks=5)),
+            (guest_id, DEMO_GOAL, now.date() + timedelta(weeks=5)),
         ).fetchone()["id"]
         for title, starts_at, status in demo_sessions(now):
             conn.execute(
