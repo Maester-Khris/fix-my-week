@@ -55,7 +55,7 @@ export function OverviewCard({ entry, reminders }: Props) {
       className="rounded-2xl border border-stone-200 bg-white p-3.5 shadow-xs sm:p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="min-w-0 flex-1">
+        <div className="w-full min-w-0 sm:w-auto sm:flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-[11px] font-bold tracking-wider text-stone-500 uppercase">Overview</span>
             <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-semibold text-stone-600">

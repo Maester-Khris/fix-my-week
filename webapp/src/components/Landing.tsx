@@ -33,16 +33,8 @@ export function Landing({ busy, error, onTry }: Props) {
     <div className="flex min-h-dvh flex-col bg-bg text-ink">
       <header className="sticky top-0 z-20 border-b border-stone-200/80 bg-bg/90 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
-          <a href="#top" className="flex items-center gap-2.5 rounded-lg font-bold tracking-tight text-ink">
-            <span
-              aria-hidden="true"
-              className="flex size-8 items-center justify-center rounded-lg bg-primary text-white shadow-xs"
-            >
-              <svg viewBox="0 0 24 24" className="size-4.5" fill="none" stroke="currentColor" strokeWidth="3">
-                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </span>
-            <span className="text-lg">Fix my week</span>
+          <a href="#top" className="flex items-center rounded-lg">
+            <img src="/logo.svg" alt="Fix my week" className="h-8 w-auto" />
           </a>
 
           <nav aria-label="Primary" className="flex items-center gap-4 sm:gap-6">
