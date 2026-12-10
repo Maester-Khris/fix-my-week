@@ -1,10 +1,74 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64" role="img" aria-label="ReBound logo">
-  <rect width="64" height="64" rx="14" fill="#0F766E"/>
-  <rect x="8" y="34" width="9" height="15" rx="2.5" fill="#FAFAF7"/>
-  <rect x="21" y="34" width="9" height="15" rx="2.5" fill="none" stroke="#FAFAF7" stroke-width="2" stroke-dasharray="3 2.2" stroke-opacity="0.7"/>
-  <rect x="34" y="34" width="9" height="15" rx="2.5" fill="#FAFAF7"/>
-  <rect x="47" y="34" width="9" height="15" rx="2.5" fill="#FAFAF7"/>
-  <path d="M25.5 30 C25.5 13, 51.5 13, 51.5 27" fill="none" stroke="#FAFAF7" stroke-width="2.75" stroke-linecap="round"/>
-  <path d="M47.5 24.5 L51.5 29.5 L55.5 24.5" fill="none" stroke="#FAFAF7" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="80" y="41" fill="#1C1917" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="-0.02em">ReBound</text>
+  <defs>
+    <clipPath id="logoTileClip">
+      <rect x="0" y="0" width="64" height="64" rx="15"/>
+    </clipPath>
+    <filter id="tileShadow" x="-15%" y="-10%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1C1917" flood-opacity="0.16"/>
+    </filter>
+    <linearGradient id="logoTileBg" x1="8" y1="60" x2="58" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C1917"/>
+      <stop offset="62%" stop-color="#182221"/>
+      <stop offset="100%" stop-color="#0F2E2B"/>
+    </linearGradient>
+    <radialGradient id="logoIndigoMist" cx="14" cy="54" r="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338CA" stop-opacity="0.42"/>
+      <stop offset="60%" stop-color="#4338CA" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#4338CA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="logoEmeraldMist" cx="50" cy="16" r="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#0F766E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="logoRimGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAFAF7" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#34D399" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#4338CA" stop-opacity="0.28"/>
+    </linearGradient>
+    <radialGradient id="logoBounceGlow" cx="26" cy="50" r="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.45"/>
+      <stop offset="65%" stop-color="#0F766E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="logoHorizonGrad" x1="16" y1="52" x2="36" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338CA" stop-opacity="0"/>
+      <stop offset="48%" stop-color="#34D399" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="logoDipGrad" x1="11" y1="29" x2="28" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338CA"/>
+      <stop offset="58%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="logoSurgeGrad" x1="25" y1="47" x2="51" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="58%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#FAFAF7"/>
+    </linearGradient>
+    <radialGradient id="logoCrestGlow" cx="48.5" cy="17.5" r="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g transform="translate(4 6) scale(0.8125)" filter="url(#tileShadow)">
+    <g clip-path="url(#logoTileClip)">
+      <rect x="0" y="0" width="64" height="64" fill="url(#logoTileBg)"/>
+      <rect x="0" y="0" width="64" height="64" fill="url(#logoIndigoMist)"/>
+      <rect x="0" y="0" width="64" height="64" fill="url(#logoEmeraldMist)"/>
+      <ellipse cx="26" cy="50" rx="12" ry="3.2" fill="url(#logoBounceGlow)"/>
+      <path d="M 16.5 51.5 Q 26 53.8 35.5 51.5" fill="none" stroke="url(#logoHorizonGrad)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="48.5" cy="17.5" r="12" fill="url(#logoCrestGlow)"/>
+      <path d="M 11.5 29.5 C 19.5 28.2 25.4 34.2 28.8 44.6 Q 26 48.2 23.2 45.6 C 20.1 37.6 16.4 33.1 11.5 31.6 Q 10.1 30.6 11.5 29.5 Z" fill="url(#logoDipGrad)"/>
+      <path d="M 12.8 30.2 C 19.2 29.4 24.1 34.3 27.1 42.8" fill="none" stroke="#FAFAF7" stroke-opacity="0.22" stroke-width="0.9" stroke-linecap="round"/>
+      <ellipse cx="26.4" cy="44.2" rx="4.4" ry="5.6" transform="rotate(-18 26.4 44.2)" fill="#1C1917" opacity="0.45"/>
+      <path d="M 23.5 44.8 C 27.5 31.0 35.5 16.5 47.1 13.1 A 4.62 4.62 0 1 1 49.9 21.9 C 40.5 24.8 33.5 34.0 28.5 46.2 Q 25.8 49.0 23.5 44.8 Z" fill="url(#logoSurgeGrad)"/>
+      <path d="M 25.0 43.2 C 28.8 30.4 36.2 17.7 46.6 14.5" fill="none" stroke="#FAFAF7" stroke-opacity="0.42" stroke-width="1.1" stroke-linecap="round"/>
+      <circle cx="48.5" cy="17.5" r="2.2" fill="#FAFAF7" opacity="0.95"/>
+    </g>
+    <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="url(#logoRimGrad)" stroke-width="1.2"/>
+  </g>
+
+  <text x="72" y="45" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="38" letter-spacing="-1.6" fill="#1C1917"><tspan font-weight="600" fill="#0F766E">Re</tspan><tspan font-weight="800" fill="#1C1917" dx="-1.2">Bound</tspan></text>
 </svg>

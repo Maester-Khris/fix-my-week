@@ -54,7 +54,7 @@ export function DayList({ events, movedIds, disabled, onToggle }: Props) {
               else rows.current.delete(e.id);
             }}
             className={`relative flex scroll-mt-28 items-center gap-3 rounded-xl border-2 p-3 shadow-sm ${
-              moved ? "border-agent bg-agent-bg" : missed ? "border-missed bg-amber-50" : "border-stone-200 bg-white"
+              moved ? "border-agent bg-agent-bg" : missed ? "border-missed bg-amber-50" : "border-stone-200 bg-surface"
             }`}
           >
             <div className="w-11 shrink-0 text-center" aria-current={isToday(e.startsAt) ? "date" : undefined}>
@@ -79,7 +79,7 @@ export function DayList({ events, movedIds, disabled, onToggle }: Props) {
               aria-pressed={done}
               aria-label={`Done: ${e.title}, ${weekday(e.startsAt)} ${dayOfMonth(e.startsAt)}`}
               className={`flex size-11 shrink-0 items-center justify-center rounded-full border-2 text-xl font-bold ${
-                done ? "border-done bg-done text-white" : "border-stone-300 bg-white text-transparent"
+                done ? "border-done bg-done text-white" : "border-stone-300 bg-surface text-transparent"
               }`}
             >
               ✓

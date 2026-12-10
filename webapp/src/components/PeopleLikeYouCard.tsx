@@ -12,7 +12,7 @@ export function PeopleLikeYouCard({ peers, compact = false, label = "Example peo
   return (
     <section
       aria-labelledby={compact ? "people-dashboard-heading" : "people-profile-heading"}
-      className="space-y-2.5 rounded-xl border border-stone-200 bg-white p-3.5 shadow-xs sm:p-4"
+      className="space-y-2.5 rounded-xl border border-stone-200 bg-surface p-3.5 shadow-xs sm:p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>

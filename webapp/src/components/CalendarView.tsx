@@ -86,7 +86,7 @@ function eventCardTone(status: SessionEvent["status"], moved: boolean): string {
   if (status === "done") return "border-done/60 bg-emerald-50/80 text-ink";
   if (status === "missed") return "border-missed/70 bg-amber-50/90 text-ink";
   if (moved) return "border-agent bg-agent-bg text-ink";
-  return "border-stone-200 bg-white text-ink";
+  return "border-stone-200 bg-surface text-ink";
 }
 
 function monthDotTone(status: SessionEvent["status"], moved: boolean): string {
@@ -191,7 +191,7 @@ export function CalendarView({ events, proposedSlots = [], movedIds, disabled, o
   };
 
   return (
-    <div className="space-y-3 rounded-xl border border-stone-200 bg-white p-3 shadow-xs sm:p-4">
+    <div className="space-y-3 rounded-xl border border-stone-200 bg-surface p-3 shadow-xs sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <button
@@ -234,7 +234,7 @@ export function CalendarView({ events, proposedSlots = [], movedIds, disabled, o
                 aria-pressed={active}
                 onClick={() => setMode(m)}
                 className={`rounded-lg px-2.5 py-1 text-xs font-semibold capitalize transition ${
-                  active ? "bg-white text-primary shadow-xs" : "text-stone-600 hover:text-ink"
+                  active ? "bg-surface text-primary shadow-xs" : "text-stone-600 hover:text-ink"
                 }`}
               >
                 {m}
@@ -254,7 +254,7 @@ export function CalendarView({ events, proposedSlots = [], movedIds, disabled, o
           Missed
         </span>
         <span className="inline-flex items-center gap-1">
-          <span aria-hidden="true" className="size-2 rounded-full border border-stone-400 bg-white" />
+          <span aria-hidden="true" className="size-2 rounded-full border border-stone-400 bg-surface" />
           Planned
         </span>
         {proposedSlots.length > 0 && (
@@ -311,7 +311,7 @@ export function CalendarView({ events, proposedSlots = [], movedIds, disabled, o
                         className={`flex size-10 shrink-0 items-center justify-center rounded-full border-2 text-base font-bold transition ${
                           done
                             ? "border-done bg-done text-white"
-                            : "border-stone-300 bg-white text-transparent hover:border-done/70"
+                            : "border-stone-300 bg-surface text-transparent hover:border-done/70"
                         }`}
                       >
                         ✓
@@ -424,7 +424,7 @@ export function CalendarView({ events, proposedSlots = [], movedIds, disabled, o
                           className={`flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-bold transition sm:size-5 sm:self-end ${
                             done
                               ? "border-done bg-done text-white"
-                              : "border-stone-300 bg-white text-transparent hover:border-done/70"
+                              : "border-stone-300 bg-surface text-transparent hover:border-done/70"
                           }`}
                         >
                           ✓
@@ -486,7 +486,7 @@ export function CalendarView({ events, proposedSlots = [], movedIds, disabled, o
                     isTodayCell
                       ? "border-primary bg-teal-50/40"
                       : inMonth
-                        ? "border-stone-200 bg-white"
+                        ? "border-stone-200 bg-surface"
                         : "border-stone-100 bg-bg/60"
                   }`}
                 >

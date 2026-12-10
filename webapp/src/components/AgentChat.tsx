@@ -81,8 +81,8 @@ export function AgentChat({
     <aside
       aria-label="Agent chat"
       className={`${
-        mobileOpen ? "fixed inset-0 z-40 flex h-dvh flex-col bg-white" : "hidden"
-      } lg:static lg:z-auto lg:flex lg:h-auto lg:min-h-0 lg:w-[370px] lg:shrink-0 lg:flex-col lg:border-l lg:border-stone-200 lg:bg-white xl:w-[400px]`}
+        mobileOpen ? "fixed inset-0 z-40 flex h-dvh flex-col bg-surface" : "hidden"
+      } lg:static lg:z-auto lg:flex lg:h-auto lg:min-h-0 lg:w-[370px] lg:shrink-0 lg:flex-col lg:border-l lg:border-stone-200 lg:bg-surface xl:w-[400px]`}
     >
       <AgentHeader status={agentStatus} onCloseMobile={onCloseMobile} />
 
@@ -94,7 +94,7 @@ export function AgentChat({
         className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-bg/55 px-3.5 py-3.5 sm:px-4"
       >
         <div className="msg-in flex justify-start">
-          <p className="inline-flex max-w-[92%] items-center gap-2 rounded-2xl rounded-bl-sm border border-stone-200 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-ink shadow-xs">
+          <p className="inline-flex max-w-[92%] items-center gap-2 rounded-2xl rounded-bl-sm border border-stone-200 bg-surface px-3.5 py-2.5 text-sm leading-relaxed text-ink shadow-xs">
             <span>
               I&apos;m watching &ldquo;{selectedGoalTitle}&rdquo;. Run an agent check-in anytime — nothing changes until
               you approve.
@@ -141,7 +141,7 @@ export function AgentChat({
             return (
               <div key={m.id} className="msg-in flex justify-start">
                 <p
-                  className={`inline-flex max-w-[90%] items-center gap-2 rounded-2xl rounded-bl-sm border border-stone-200 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-ink shadow-xs ${
+                  className={`inline-flex max-w-[90%] items-center gap-2 rounded-2xl rounded-bl-sm border border-stone-200 bg-surface px-3.5 py-2.5 text-sm leading-relaxed text-ink shadow-xs ${
                     m.thinking ? "font-medium" : ""
                   }`}
                 >
@@ -163,7 +163,7 @@ export function AgentChat({
             <article
               key={m.id}
               aria-label="Schedule rebuild proposal"
-              className="msg-in rounded-xl border-2 border-agent/30 bg-white p-4 shadow-xs"
+              className="msg-in rounded-xl border-2 border-agent/30 bg-surface p-4 shadow-xs"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-xs font-bold tracking-wider text-agent uppercase">Proposed rebuild</h3>
@@ -221,7 +221,7 @@ export function AgentChat({
                       type="button"
                       onClick={() => onDecide("reject")}
                       disabled={busy !== null}
-                      className="flex-1 rounded-lg border-2 border-stone-300 bg-white py-2.5 text-sm font-semibold text-ink transition hover:bg-stone-50 disabled:opacity-60"
+                      className="flex-1 rounded-lg border-2 border-stone-300 bg-surface py-2.5 text-sm font-semibold text-ink transition hover:bg-stone-50 disabled:opacity-60"
                     >
                       Reject
                     </button>
@@ -246,7 +246,7 @@ export function AgentChat({
             <div
               role="status"
               aria-label="ReBound Agent is typing"
-              className="inline-flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-stone-200 bg-white px-3.5 py-2.5 text-ink shadow-xs"
+              className="inline-flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-stone-200 bg-surface px-3.5 py-2.5 text-ink shadow-xs"
             >
               <span className="sr-only">ReBound Agent is working...</span>
               <span
@@ -269,7 +269,7 @@ export function AgentChat({
         )}
       </div>
 
-      <div className="shrink-0 border-t border-stone-200 bg-white p-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
+      <div className="shrink-0 border-t border-stone-200 bg-surface p-3.5 pb-[max(0.875rem,env(safe-area-inset-bottom))]">
         <div aria-label="Suggested prompts" className="mb-2.5 flex flex-wrap gap-1.5">
           {SUGGESTED_PROMPTS.map((prompt) => (
             <button
@@ -277,7 +277,7 @@ export function AgentChat({
               type="button"
               onClick={() => onSendMessage(prompt)}
               disabled={busy !== null || starting}
-              className="disabled:opacity-60 rounded-full border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-stone-700 transition hover:border-stone-300 hover:bg-stone-50"
+              className="disabled:opacity-60 rounded-full border border-stone-200 bg-surface px-2.5 py-1 text-xs font-medium text-stone-700 transition hover:border-stone-300 hover:bg-stone-50"
             >
               {prompt}
             </button>

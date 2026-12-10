@@ -55,6 +55,7 @@ export function App() {
   // authEnabled: wait for the stored or just-redirected session before choosing a screen.
   const [loading, setLoading] = useState(() => authEnabled || guest.get() !== null);
   const [signedIn, setSignedIn] = useState(false);
+  const [home, setHome] = useState(false);
   const [starting, setStarting] = useState(false);
   const [busy, setBusy] = useState<Busy>(null);
   const [error, setError] = useState<string | null>(null);
@@ -178,6 +179,7 @@ export function App() {
   async function tryIt() {
     setStarting(true);
     setError(null);
+    setHome(false);
     checkInRunRef.current += 1;
     try {
       if (signedIn) {
@@ -450,11 +452,16 @@ export function App() {
     return <Landing busy={starting} error={error} onTry={tryIt} onSignIn={authEnabled ? googleSignIn : undefined} />;
   }
 
+  // The saved week stays; "Try it" on the home page just returns to it.
+  if (home) {
+    return <Landing busy={false} error={null} onTry={() => setHome(false)} />;
+  }
+
   return (
     <>
       {signedIn && (
-        <div className="flex justify-end border-b border-stone-200 bg-bg px-4 py-1">
-          <button type="button" onClick={leave} className="text-sm font-semibold text-primary hover:underline">
+        <div className="flex justify-end bg-night px-4 py-1">
+          <button type="button" onClick={leave} className="text-sm font-semibold text-mint hover:underline">
             Sign out
           </button>
         </div>
@@ -471,6 +478,7 @@ export function App() {
       starting={starting}
       messages={messages}
       onRestart={tryIt}
+      onHome={() => setHome(true)}
       onToggle={toggle}
       onCheckIn={checkIn}
       onDecide={decide}

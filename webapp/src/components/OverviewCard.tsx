@@ -49,7 +49,7 @@ export function OverviewCard({ entry, reminders }: Props) {
   return (
     <section
       aria-labelledby="overview-heading"
-      className="rounded-xl border border-stone-200 bg-white p-3.5 shadow-xs sm:p-4"
+      className="rounded-xl border border-stone-200 bg-surface p-3.5 shadow-xs sm:p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="w-full min-w-0 sm:w-auto sm:flex-1">

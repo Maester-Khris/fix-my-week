@@ -21,7 +21,7 @@ export function StepsTracker({ goalId, steps, onAddStep, onToggleStep, onRemoveS
   }
 
   return (
-    <div className="space-y-3 rounded-xl border border-stone-200 bg-white p-4 shadow-xs">
+    <div className="space-y-3 rounded-xl border border-stone-200 bg-surface p-4 shadow-xs">
       <form onSubmit={handleSubmit} className="flex items-center gap-2">
         <label htmlFor={`new-step-${goalId}`} className="sr-only">
           Add milestone step
@@ -64,7 +64,7 @@ export function StepsTracker({ goalId, steps, onAddStep, onToggleStep, onRemoveS
                 <span
                   aria-hidden="true"
                   className={`flex size-6 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold ${
-                    step.done ? "border-done bg-done text-white" : "border-stone-300 bg-white text-transparent"
+                    step.done ? "border-done bg-done text-white" : "border-stone-300 bg-surface text-transparent"
                   }`}
                 >
                   ✓

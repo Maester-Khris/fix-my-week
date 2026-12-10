@@ -42,6 +42,7 @@ interface Props {
   starting: boolean;
   messages: ChatMessage[];
   onRestart: () => void;
+  onHome: () => void;
   onToggle: (id: string) => void;
   onCheckIn: () => void;
   onDecide: (action: ProposalAction["action"]) => void;
@@ -71,6 +72,7 @@ export function Dashboard({
   starting,
   messages,
   onRestart,
+  onHome,
   onToggle,
   onCheckIn,
   onDecide,
@@ -324,9 +326,11 @@ export function Dashboard({
 
   return (
     <div className="flex min-h-dvh flex-col overflow-x-hidden bg-bg text-ink lg:h-dvh lg:flex-row lg:overflow-hidden">
-      <header className="shrink-0 border-b border-stone-200 bg-white/95 backdrop-blur-sm lg:hidden">
+      <header className="shrink-0 border-b border-stone-200 bg-surface/95 backdrop-blur-sm lg:hidden">
         <div className="flex h-13 items-center justify-between gap-2 px-3.5 sm:px-6">
-          <img src="/logo.svg" alt="ReBound" className="h-7 w-auto shrink-0" />
+          <button type="button" onClick={onHome} aria-label="Home" title="Home" className="shrink-0">
+              <img src="/logo.svg" alt="ReBound" className="h-7 w-auto shrink-0" />
+            </button>
 
           <div className="flex shrink-0 items-center gap-2">
             {activeTab === "dashboard" && (
@@ -340,7 +344,7 @@ export function Dashboard({
                 }`}
               >
                 <span>{state.proposal ? "Proposal" : "Agent"}</span>
-                {state.proposal && <span aria-hidden="true" className="size-1.5 rounded-full bg-white" />}
+                {state.proposal && <span aria-hidden="true" className="size-1.5 rounded-full bg-surface" />}
               </button>
             )}
 
@@ -348,7 +352,7 @@ export function Dashboard({
               type="button"
               onClick={onRestart}
               disabled={busy !== null || starting}
-              className="rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-600 transition hover:border-stone-300 hover:text-ink disabled:opacity-60 sm:px-3"
+              className="rounded-lg border border-stone-200 bg-surface px-2.5 py-1.5 text-xs font-semibold text-stone-600 transition hover:border-stone-300 hover:text-ink disabled:opacity-60 sm:px-3"
             >
               {starting ? "Resetting..." : "Reset demo"}
             </button>
@@ -362,11 +366,13 @@ export function Dashboard({
 
       <aside
         aria-label="Sidebar"
-        className="hidden lg:flex lg:w-56 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-stone-200 lg:bg-white"
+        className="hidden lg:flex lg:w-56 lg:shrink-0 lg:flex-col lg:justify-between lg:border-r lg:border-stone-200 lg:bg-surface"
       >
         <div className="flex flex-col gap-5 p-4">
           <div className="px-1 pt-1">
-            <img src="/logo.svg" alt="ReBound" className="h-8 w-auto" />
+            <button type="button" onClick={onHome} aria-label="Home" title="Home" className="shrink-0">
+              <img src="/logo.svg" alt="ReBound" className="h-8 w-auto" />
+            </button>
           </div>
           <Nav activeTab={activeTab} onChange={setActiveTab} variant="sidebar" />
         </div>
@@ -376,7 +382,7 @@ export function Dashboard({
             type="button"
             onClick={onRestart}
             disabled={busy !== null || starting}
-            className="flex w-full items-center justify-center gap-2 rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-600 transition hover:border-stone-300 hover:text-ink disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-stone-200 bg-surface px-3 py-2 text-xs font-semibold text-stone-600 transition hover:border-stone-300 hover:text-ink disabled:opacity-60"
           >
             <svg
               viewBox="0 0 24 24"
@@ -447,7 +453,7 @@ export function Dashboard({
                           <div
                             role="tablist"
                             aria-label="Session view"
-                            className="inline-flex rounded-xl border border-stone-200 bg-white p-0.5 shadow-2xs"
+                            className="inline-flex rounded-xl border border-stone-200 bg-surface p-0.5 shadow-2xs"
                           >
                             <button
                               type="button"
@@ -492,7 +498,7 @@ export function Dashboard({
                     {activeEntry.trackingType === "sessions" && showLogProgress && (
                       <form
                         onSubmit={handleLogProgress}
-                        className="rounded-xl border border-done/35 bg-white p-3.5 shadow-xs"
+                        className="rounded-xl border border-done/35 bg-surface p-3.5 shadow-xs"
                       >
                         <p className="text-sm font-bold text-ink">Log completed session</p>
                         <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
@@ -583,7 +589,7 @@ export function Dashboard({
                         onToggle={handleToggle}
                       />
                     ) : (
-                      <div className="rounded-xl border border-dashed border-stone-300 bg-white/70 p-6 text-center">
+                      <div className="rounded-xl border border-dashed border-stone-300 bg-surface/70 p-6 text-center">
                         <p className="text-sm font-medium text-stone-700">No sessions recorded for this goal yet.</p>
                         <p className="mt-1 text-xs text-stone-500">
                           Tap Log progress to record a completed session.

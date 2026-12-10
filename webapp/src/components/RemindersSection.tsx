@@ -60,7 +60,7 @@ export function RemindersSection({
   return (
     <section
       aria-labelledby={`reminders-heading-${goalId}`}
-      className="space-y-2.5 rounded-xl border border-stone-200 bg-white p-3.5 shadow-xs"
+      className="space-y-2.5 rounded-xl border border-stone-200 bg-surface p-3.5 shadow-xs"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
@@ -94,7 +94,7 @@ export function RemindersSection({
                 required
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm text-ink"
+                className="mt-1 w-full rounded-lg border border-stone-300 bg-surface px-3 py-1.5 text-sm text-ink"
               />
             </div>
             <div>
@@ -105,7 +105,7 @@ export function RemindersSection({
                 id={`reminder-channel-${goalId}`}
                 value={channel}
                 onChange={(e) => setChannel(e.target.value as ReminderChannel)}
-                className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm text-ink"
+                className="mt-1 w-full rounded-lg border border-stone-300 bg-surface px-3 py-1.5 text-sm text-ink"
               >
                 {CHANNELS.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -130,7 +130,7 @@ export function RemindersSection({
                     className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
                       active
                         ? "border-primary bg-primary text-white"
-                        : "border-stone-300 bg-white text-stone-600 hover:border-stone-400"
+                        : "border-stone-300 bg-surface text-stone-600 hover:border-stone-400"
                     }`}
                   >
                     {day}
@@ -161,7 +161,7 @@ export function RemindersSection({
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700"
+              className="rounded-lg border border-stone-300 bg-surface px-3 py-1.5 text-xs font-semibold text-stone-700"
             >
               Cancel
             </button>

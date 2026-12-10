@@ -61,7 +61,7 @@ export function Landing({ busy, error, onTry, onSignIn }: Props) {
         <section className="mx-auto max-w-6xl px-4 pt-14 pb-20 sm:px-8 lg:pt-24 lg:pb-28">
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
             <div className="flex flex-col items-start gap-6">
-              <p className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3.5 py-1 text-xs font-medium text-stone-700 shadow-xs">
+              <p className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-surface px-3.5 py-1 text-xs font-medium text-stone-700 shadow-xs">
                 <span aria-hidden="true" className="size-2 rounded-full bg-agent" />
                 Approval-first weekly recovery
               </p>
@@ -101,7 +101,7 @@ export function Landing({ busy, error, onTry, onSignIn }: Props) {
                   type="button"
                   onClick={onSignIn}
                   disabled={busy}
-                  className="w-full rounded-xl border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-stone-50 disabled:opacity-60 sm:w-auto"
+                  className="w-full rounded-xl border border-stone-300 bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition hover:bg-stone-50 disabled:opacity-60 sm:w-auto"
                 >
                   Sign in with Google
                 </button>
@@ -125,7 +125,7 @@ export function Landing({ busy, error, onTry, onSignIn }: Props) {
                 aria-hidden="true"
                 className="pointer-events-none absolute -inset-8 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(67_56_202/0.12),transparent)] blur-2xl"
               />
-              <div className="rounded-2xl border border-stone-900/8 bg-white p-4 shadow-float sm:p-5">
+              <div className="rounded-2xl border border-stone-900/8 bg-surface p-4 shadow-float sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
                   <div className="min-w-0">
                     <p className="text-xs font-semibold tracking-wider text-stone-500 uppercase">This week</p>
@@ -194,7 +194,7 @@ export function Landing({ busy, error, onTry, onSignIn }: Props) {
                     </span>
                   </li>
 
-                  <li className="flex items-center gap-3 rounded-lg border border-stone-200 bg-white p-3">
+                  <li className="flex items-center gap-3 rounded-lg border border-stone-200 bg-surface p-3">
                     <div className="w-10 shrink-0 text-center">
                       <div className="text-[11px] font-semibold text-stone-500 uppercase">Sun</div>
                       <div className="text-base leading-tight font-bold text-ink">18</div>
@@ -205,7 +205,7 @@ export function Landing({ busy, error, onTry, onSignIn }: Props) {
                     </div>
                     <span
                       aria-hidden="true"
-                      className="size-8 shrink-0 rounded-full border-2 border-stone-300 bg-white"
+                      className="size-8 shrink-0 rounded-full border-2 border-stone-300 bg-surface"
                     />
                   </li>
                 </ol>
@@ -214,7 +214,7 @@ export function Landing({ busy, error, onTry, onSignIn }: Props) {
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-bold tracking-wide text-agent uppercase">Agent proposal</span>
                     <span className="inline-flex flex-wrap items-center gap-1.5 text-xs">
-                      <s className="rounded bg-white/80 px-1.5 py-0.5 text-stone-600">Wed 7:00 AM</s>
+                      <s className="rounded bg-surface/80 px-1.5 py-0.5 text-stone-600">Wed 7:00 AM</s>
                       <span aria-hidden="true" className="text-agent">
                         →
                       </span>
@@ -224,7 +224,7 @@ export function Landing({ busy, error, onTry, onSignIn }: Props) {
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs text-stone-600">Nothing changes until you approve.</span>
                     <div aria-hidden="true" className="flex items-center gap-2 text-xs font-semibold">
-                      <span className="rounded-lg border border-stone-300 bg-white px-2.5 py-1 text-stone-700">
+                      <span className="rounded-lg border border-stone-300 bg-surface px-2.5 py-1 text-stone-700">
                         Reject
                       </span>
                       <span className="rounded-lg bg-primary px-3 py-1 text-white">Approve</span>
@@ -236,25 +236,25 @@ export function Landing({ busy, error, onTry, onSignIn }: Props) {
           </div>
         </section>
 
-        <section id="how-it-works" className="border-t border-stone-200/80 bg-white py-20 lg:py-28">
+        <section id="how-it-works" className="bg-night py-20 lg:py-28">
           <div className="mx-auto max-w-6xl px-4 sm:px-8">
             <div className="max-w-2xl">
-              <p className="text-xs font-bold tracking-widest text-primary uppercase">How it works</p>
-              <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-4xl">
+              <p className="text-xs font-bold tracking-widest text-mint uppercase">How it works</p>
+              <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-white sm:text-4xl">
                 Notice. Propose. Approve.
               </h2>
             </div>
 
             <ol className="mt-12 grid gap-8 md:grid-cols-3">
               {STEPS.map((step) => (
-                <li key={step.number} className="flex flex-col gap-3 border-t border-stone-200 pt-5">
+                <li key={step.number} className="flex flex-col gap-3 border-t border-white/15 pt-5">
                   <span
                     className={`inline-flex w-fit items-center rounded-lg border px-2.5 py-1 text-xs font-bold tracking-wider ${step.tone}`}
                   >
                     {step.number}
                   </span>
-                  <h3 className="text-base font-semibold text-ink">{step.title}</h3>
-                  <p className="text-[15px] leading-relaxed text-stone-600">{step.description}</p>
+                  <h3 className="text-base font-semibold text-white">{step.title}</h3>
+                  <p className="text-[15px] leading-relaxed text-stone-300">{step.description}</p>
                 </li>
               ))}
             </ol>

@@ -47,7 +47,7 @@ export function ProfilePage({ profile, peers, peersLabel, onChangeProfile, onRef
         </p>
       </div>
 
-      <section aria-labelledby="profile-form-heading" className="space-y-4 rounded-xl border border-stone-200 bg-white p-5 shadow-xs">
+      <section aria-labelledby="profile-form-heading" className="space-y-4 rounded-xl border border-stone-200 bg-surface p-5 shadow-xs">
         <h2 id="profile-form-heading" className="text-sm font-bold text-ink">
           About you
         </h2>

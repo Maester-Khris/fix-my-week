@@ -40,7 +40,7 @@ export function IntegrationsPage({ integrations, onSavePhone }: Props) {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <article className="flex flex-col justify-between gap-4 rounded-xl border border-stone-200 bg-white p-5 shadow-xs">
+        <article className="flex flex-col justify-between gap-4 rounded-xl border border-stone-200 bg-surface p-5 shadow-xs">
           <div>
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-bold text-ink">Google Calendar</h2>
@@ -61,7 +61,7 @@ export function IntegrationsPage({ integrations, onSavePhone }: Props) {
           </button>
         </article>
 
-        <article className="flex flex-col justify-between gap-4 rounded-xl border border-stone-200 bg-white p-5 shadow-xs">
+        <article className="flex flex-col justify-between gap-4 rounded-xl border border-stone-200 bg-surface p-5 shadow-xs">
           <div>
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-bold text-ink">SMS</h2>
@@ -121,7 +121,7 @@ export function IntegrationsPage({ integrations, onSavePhone }: Props) {
           </button>
         </article>
 
-        <article className="flex flex-col justify-between gap-4 rounded-xl border border-stone-200 bg-white p-5 shadow-xs">
+        <article className="flex flex-col justify-between gap-4 rounded-xl border border-stone-200 bg-surface p-5 shadow-xs">
           <div>
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-bold text-ink">Email</h2>
@@ -142,7 +142,7 @@ export function IntegrationsPage({ integrations, onSavePhone }: Props) {
           </button>
         </article>
 
-        <article className="flex flex-col justify-between gap-4 rounded-xl border border-stone-200 bg-white p-5 shadow-xs">
+        <article className="flex flex-col justify-between gap-4 rounded-xl border border-stone-200 bg-surface p-5 shadow-xs">
           <div>
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-bold text-ink">Push notifications</h2>

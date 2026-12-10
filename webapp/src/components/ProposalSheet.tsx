@@ -23,7 +23,7 @@ export function ProposalSheet({ proposal, events, busy, error, onDecide, onClose
   return (
     <dialog
       ref={dialog}
-      className="sheet flex-col rounded-t-3xl bg-white p-0 text-ink"
+      className="sheet flex-col rounded-t-3xl bg-surface p-0 text-ink"
       aria-labelledby="proposal-title"
       onCancel={(e) => {
         e.preventDefault();

@@ -1,8 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="ReBound favicon">
-  <rect width="32" height="32" rx="7" fill="#0F766E"/>
-  <rect x="5" y="17" width="5.5" height="9" rx="1.5" fill="none" stroke="#FAFAF7" stroke-width="2" stroke-opacity="0.65"/>
-  <rect x="13.25" y="17" width="5.5" height="9" rx="1.5" fill="#FAFAF7"/>
-  <rect x="21.5" y="17" width="5.5" height="9" rx="1.5" fill="#FAFAF7"/>
-  <path d="M7.75 14 C7.75 5.5, 24.25 5.5, 24.25 12.5" fill="none" stroke="#FAFAF7" stroke-width="2.25" stroke-linecap="round"/>
-  <path d="M21.5 10.5 L24.25 13.75 L27 10.5" fill="none" stroke="#FAFAF7" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="ReBound icon">
+  <defs>
+    <linearGradient id="favBg" x1="2" y1="30" x2="30" y2="2" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C1917"/>
+      <stop offset="100%" stop-color="#0F3531"/>
+    </linearGradient>
+    <radialGradient id="favGlow" cx="24" cy="8" r="16" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="favDip" x1="11" y1="29" x2="28" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338CA"/>
+      <stop offset="55%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="favSurge" x1="24" y1="47" x2="51" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="52%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#FAFAF7"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="0" y="0" width="32" height="32" rx="8" fill="url(#favBg)"/>
+  <rect x="0" y="0" width="32" height="32" rx="8" fill="url(#favGlow)"/>
+
+  <g transform="translate(16 16) scale(0.57) translate(-32 -31.5)">
+    <path d="M 11.0 29.0 C 19.6 27.8 25.8 34.2 29.2 44.8 Q 26.0 48.6 22.8 45.8 C 19.6 37.8 16.0 33.4 11.0 32.0 Q 9.5 30.5 11.0 29.0 Z" fill="url(#favDip)"/>
+    <path d="M 23.2 44.8 C 27.2 30.8 35.4 16.2 47.0 12.8 A 4.9 4.9 0 1 1 50.0 22.2 C 40.4 25.0 33.6 34.2 28.8 46.4 Q 25.8 49.4 23.2 44.8 Z" fill="url(#favSurge)"/>
+    <circle cx="48.5" cy="17.5" r="2.4" fill="#FAFAF7"/>
+  </g>
 </svg>

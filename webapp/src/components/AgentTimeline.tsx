@@ -64,7 +64,7 @@ function StepBadge({ visual }: { visual: StepVisual }) {
       </span>
     );
   }
-  return <span aria-hidden="true" className="size-5 shrink-0 rounded-full border-2 border-stone-200 bg-white" />;
+  return <span aria-hidden="true" className="size-5 shrink-0 rounded-full border-2 border-stone-200 bg-surface" />;
 }
 
 export function AgentTimeline({ item, activeProposalId, busy, onDecide }: Props) {
@@ -98,7 +98,7 @@ export function AgentTimeline({ item, activeProposalId, busy, onDecide }: Props)
   return (
     <article
       aria-label="Agent check-in timeline"
-      className="msg-in rounded-xl border border-indigo-200/80 bg-white p-3.5 shadow-xs"
+      className="msg-in rounded-xl border border-indigo-200/80 bg-surface p-3.5 shadow-xs"
     >
       <div className="flex items-center justify-between gap-2 border-b border-stone-100 pb-2">
         <span className="text-[11px] font-bold tracking-wider text-agent uppercase">Agent check-in</span>
@@ -180,7 +180,7 @@ export function AgentTimeline({ item, activeProposalId, busy, onDecide }: Props)
                       </div>
                       <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px]">
                         <span className="sr-only">From </span>
-                        <s className="rounded bg-white/80 px-1.5 py-0.5 text-stone-600">{dayAndTime(c.from)}</s>
+                        <s className="rounded bg-surface/80 px-1.5 py-0.5 text-stone-600">{dayAndTime(c.from)}</s>
                         <span aria-hidden="true" className="text-stone-500">
                           →
                         </span>
@@ -213,7 +213,7 @@ export function AgentTimeline({ item, activeProposalId, busy, onDecide }: Props)
             ) : null}
 
             {isLivePending && proposal && (
-              <div className="mt-2 rounded-xl border border-agent/25 bg-white p-3.5 shadow-card">
+              <div className="mt-2 rounded-xl border border-agent/25 bg-surface p-3.5 shadow-card">
                 <p className="text-[13px] leading-relaxed text-ink">{proposal.summary}</p>
                 <p className="mt-2 text-[11px] font-medium text-stone-600">Nothing changes until you approve.</p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
@@ -221,7 +221,7 @@ export function AgentTimeline({ item, activeProposalId, busy, onDecide }: Props)
                     type="button"
                     onClick={() => onDecide("reject")}
                     disabled={busy !== null}
-                    className="flex-1 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-ink transition hover:bg-stone-50 disabled:opacity-60"
+                    className="flex-1 rounded-lg border border-stone-300 bg-surface px-3 py-2 text-xs font-semibold text-ink transition hover:bg-stone-50 disabled:opacity-60"
                   >
                     Reject
                   </button>

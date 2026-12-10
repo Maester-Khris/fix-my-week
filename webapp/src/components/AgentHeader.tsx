@@ -36,14 +36,14 @@ export function AgentHeader({ status, onCloseMobile }: Props) {
   const meta = STATUS_META[status];
 
   return (
-    <header className="shrink-0 border-b border-stone-200 bg-white px-3.5 py-3 sm:px-4">
+    <header className="shrink-0 border-b border-stone-200 bg-surface px-3.5 py-3 sm:px-4">
       <div className="flex items-center justify-between gap-2.5">
         <div className="flex min-w-0 items-center gap-2.5">
           <div aria-hidden="true" className="relative flex size-10 shrink-0 items-center justify-center">
             <span
               className={`absolute inset-0 rounded-full bg-gradient-to-tr opacity-85 ${meta.ring}`}
             />
-            <span className="relative flex size-8 items-center justify-center rounded-full bg-white shadow-xs">
+            <span className="relative flex size-8 items-center justify-center rounded-full bg-surface shadow-xs">
               <span
                 className={`size-4 rounded-full bg-gradient-to-br from-agent to-primary ${
                   status === "thinking" ? "motion-safe:animate-pulse" : ""
@@ -66,7 +66,7 @@ export function AgentHeader({ status, onCloseMobile }: Props) {
         <button
           type="button"
           onClick={onCloseMobile}
-          className="shrink-0 rounded-lg border border-stone-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-ink lg:hidden"
+          className="shrink-0 rounded-lg border border-stone-300 bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink lg:hidden"
         >
           Back to week
         </button>

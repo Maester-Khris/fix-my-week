@@ -2,9 +2,22 @@
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --color-bg: #fafaf9;
-  --color-ink: #1c1917;
-  --color-primary: #0f766e;
+  --color-bg: #e8f0ea;
+  --color-surface: #fbfdf8;
+  --color-ink: #0f231e;
+  --color-primary: #0b6b58;
+  --color-night: #0f231e;
+  --color-mint: #34d399;
+  --color-stone-50: #f1f6f1;
+  --color-stone-100: #e4ede6;
+  --color-stone-200: #cfddd3;
+  --color-stone-300: #b3c7ba;
+  --color-stone-400: #7d9488;
+  --color-stone-500: #556b61;
+  --color-stone-600: #43584f;
+  --color-stone-700: #31443c;
+  --color-stone-800: #213029;
+  --color-stone-900: #14221c;
   --color-done: #15803d;
   --color-missed: #b45309;
   --color-agent-bg: #eef2ff;

@@ -38,7 +38,7 @@ export function RepsTracker({ goal, onAddReps, onUndoReps }: Props) {
   }
 
   return (
-    <div className="space-y-4 rounded-xl border border-stone-200 bg-white p-4 shadow-xs">
+    <div className="space-y-4 rounded-xl border border-stone-200 bg-surface p-4 shadow-xs">
       <div className="flex flex-wrap items-center gap-4">
         <div
           role="img"
@@ -83,7 +83,7 @@ export function RepsTracker({ goal, onAddReps, onUndoReps }: Props) {
               type="button"
               onClick={onUndoReps}
               disabled={todayEntries.length === 0}
-              className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-50 disabled:opacity-40"
+              className="rounded-lg border border-stone-300 bg-surface px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-50 disabled:opacity-40"
             >
               Undo
             </button>

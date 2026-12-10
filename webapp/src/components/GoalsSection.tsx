@@ -68,14 +68,14 @@ export function GoalsSection({ goals, selectedGoalId, onSelectGoal, onCreateGoal
           type="button"
           onClick={() => setShowAddGoal((open) => !open)}
           aria-expanded={showAddGoal}
-          className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-primary hover:text-primary"
+          className="rounded-lg border border-stone-300 bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-primary hover:text-primary"
         >
           {showAddGoal ? "Close" : "+ Add goal"}
         </button>
       </div>
 
       {showAddGoal && (
-        <form onSubmit={handleSubmit} className="space-y-3 rounded-xl border border-primary/35 bg-white p-3.5 shadow-xs">
+        <form onSubmit={handleSubmit} className="space-y-3 rounded-xl border border-primary/35 bg-surface p-3.5 shadow-xs">
           <p className="text-sm font-bold text-ink">Add a goal</p>
           <div className="grid gap-2.5 sm:grid-cols-2">
             <div>
@@ -196,7 +196,7 @@ export function GoalsSection({ goals, selectedGoalId, onSelectGoal, onCreateGoal
               className={`flex min-w-0 flex-col gap-1.5 rounded-xl border-2 p-3 text-left transition ${
                 selected
                   ? "border-primary bg-teal-50/40 shadow-xs"
-                  : "border-stone-200 bg-white hover:border-stone-300"
+                  : "border-stone-200 bg-surface hover:border-stone-300"
               }`}
             >
               <div className="flex w-full items-start justify-between gap-2">

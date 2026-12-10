@@ -20,7 +20,7 @@ export function StatsRow({ stats, selectedGoalId, onSelectGoal }: Props) {
         Activity statistics
       </h2>
 
-      <div className="col-span-2 max-sm:hidden rounded-xl border border-stone-200 bg-white p-3 shadow-xs xl:col-span-1">
+      <div className="col-span-2 max-sm:hidden rounded-xl border border-stone-200 bg-surface p-3 shadow-xs xl:col-span-1">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[13px] font-semibold text-ink">7-day activity</span>
           <span className="text-[11px] text-stone-500">Completed logs</span>
@@ -49,7 +49,7 @@ export function StatsRow({ stats, selectedGoalId, onSelectGoal }: Props) {
         </div>
       </div>
 
-      <div className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-3 shadow-xs sm:min-w-[110px]">
+      <div className="flex flex-col justify-between rounded-xl border border-stone-200 bg-surface p-3 shadow-xs sm:min-w-[110px]">
         <span className="text-[13px] font-semibold text-ink">Current streak</span>
         <div className="mt-1">
           <span className="text-2xl font-semibold text-ink tabular">{stats.streak}</span>
@@ -57,7 +57,7 @@ export function StatsRow({ stats, selectedGoalId, onSelectGoal }: Props) {
         </div>
       </div>
 
-      <div className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-3 shadow-xs sm:min-w-[120px]">
+      <div className="flex flex-col justify-between rounded-xl border border-stone-200 bg-surface p-3 shadow-xs sm:min-w-[120px]">
         <span className="text-[13px] font-semibold text-ink">Completion rate</span>
         <div className="mt-1">
           <span className="text-2xl font-semibold text-ink tabular">{stats.completionRate}%</span>
@@ -65,7 +65,7 @@ export function StatsRow({ stats, selectedGoalId, onSelectGoal }: Props) {
         </div>
       </div>
 
-      <div className="col-span-2 max-sm:hidden rounded-xl border border-stone-200 bg-white p-3 shadow-xs xl:col-span-1">
+      <div className="col-span-2 max-sm:hidden rounded-xl border border-stone-200 bg-surface p-3 shadow-xs xl:col-span-1">
         <span className="text-[13px] font-semibold text-ink">Goal comparison</span>
         <ul className="mt-1.5 space-y-1.5">
           {stats.comparisons.map((goal) => {

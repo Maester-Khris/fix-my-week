@@ -1,72 +1,231 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="ReBound social share banner">
-  <rect width="1200" height="630" fill="#FAFAF7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="ReBound social banner: Fell behind? Rebound. This agent rebuilds your week. You just tap approve.">
+  <defs>
+    <linearGradient id="bgBase" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C1917"/>
+      <stop offset="55%" stop-color="#161A1A"/>
+      <stop offset="100%" stop-color="#0E1D1C"/>
+    </linearGradient>
+    <radialGradient id="glowTeal" cx="920" cy="270" r="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.22"/>
+      <stop offset="42%" stop-color="#0F766E" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIndigo" cx="150" cy="560" r="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338CA" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#4338CA" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#4338CA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowTopLeft" cx="220" cy="70" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#FAFAF7" fill-opacity="0.08"/>
+    </pattern>
+    <radialGradient id="gridFade" cx="600" cy="315" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="75%" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gridMask">
+      <rect x="0" y="0" width="1200" height="630" fill="url(#gridFade)"/>
+    </mask>
 
-  <g transform="translate(72, 72) scale(0.8125)">
-    <rect width="64" height="64" rx="14" fill="#0F766E"/>
-    <rect x="8" y="34" width="9" height="15" rx="2.5" fill="#FAFAF7"/>
-    <rect x="21" y="34" width="9" height="15" rx="2.5" fill="none" stroke="#FAFAF7" stroke-width="2" stroke-dasharray="3 2.2" stroke-opacity="0.7"/>
-    <rect x="34" y="34" width="9" height="15" rx="2.5" fill="#FAFAF7"/>
-    <rect x="47" y="34" width="9" height="15" rx="2.5" fill="#FAFAF7"/>
-    <path d="M25.5 30 C25.5 13, 51.5 13, 51.5 27" fill="none" stroke="#FAFAF7" stroke-width="2.75" stroke-linecap="round"/>
-    <path d="M47.5 24.5 L51.5 29.5 L55.5 24.5" fill="none" stroke="#FAFAF7" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round"/>
+    <linearGradient id="headlineGrad" x1="76" y1="290" x2="360" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="65%" stop-color="#6EE7B7"/>
+      <stop offset="100%" stop-color="#FAFAF7"/>
+    </linearGradient>
+
+    <clipPath id="bMarkClip">
+      <rect x="0" y="0" width="64" height="64" rx="15"/>
+    </clipPath>
+    <linearGradient id="bMarkBg" x1="8" y1="60" x2="58" y2="4" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1C1917"/>
+      <stop offset="62%" stop-color="#182221"/>
+      <stop offset="100%" stop-color="#0F2E2B"/>
+    </linearGradient>
+    <radialGradient id="bMarkIndigo" cx="14" cy="54" r="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338CA" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#4338CA" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bMarkEmerald" cx="50" cy="16" r="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bMarkRim" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAFAF7" stop-opacity="0.26"/>
+      <stop offset="50%" stop-color="#34D399" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#4338CA" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="bDipGrad" x1="11" y1="29" x2="28" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338CA"/>
+      <stop offset="58%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="bSurgeGrad" x1="25" y1="47" x2="51" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="58%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#FAFAF7"/>
+    </linearGradient>
+    <linearGradient id="bHorizonGrad" x1="16" y1="52" x2="36" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338CA" stop-opacity="0"/>
+      <stop offset="48%" stop-color="#34D399" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
+    </linearGradient>
+
+    <filter id="cardShadow" x="-12%" y="-10%" width="124%" height="128%">
+      <feDropShadow dx="0" dy="24" stdDeviation="24" flood-color="#09090B" flood-opacity="0.58"/>
+    </filter>
+    <linearGradient id="cardSurface" x1="640" y1="84" x2="1124" y2="546" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#252321"/>
+      <stop offset="55%" stop-color="#1E1C1A"/>
+      <stop offset="100%" stop-color="#181715"/>
+    </linearGradient>
+    <linearGradient id="cardBorder" x1="640" y1="84" x2="1124" y2="546" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAFAF7" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#34D399" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#4338CA" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="newSessionFill" x1="894" y1="222" x2="1096" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.20"/>
+    </linearGradient>
+    <linearGradient id="newSessionBorder" x1="894" y1="222" x2="1096" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.45"/>
+    </linearGradient>
+    <linearGradient id="arcTrajectory" x1="765" y1="344" x2="990" y2="330" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4338CA"/>
+      <stop offset="42%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="approveBtnGrad" x1="974" y1="483" x2="1096" y2="527" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#16A37A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background Atmosphere -->
+  <rect x="0" y="0" width="1200" height="630" fill="url(#bgBase)"/>
+  <rect x="0" y="0" width="1200" height="630" fill="url(#glowTeal)"/>
+  <rect x="0" y="0" width="1200" height="630" fill="url(#glowIndigo)"/>
+  <rect x="0" y="0" width="1200" height="630" fill="url(#glowTopLeft)"/>
+  <rect x="0" y="0" width="1200" height="630" fill="url(#dotGrid)" mask="url(#gridMask)"/>
+
+  <!-- Subtle architectural background rebound sweep -->
+  <path d="M -40 430 Q 260 440 430 570 Q 670 300 1240 120" fill="none" stroke="#34D399" stroke-opacity="0.06" stroke-width="2"/>
+
+  <!-- Left Column: Brand Lockup -->
+  <g transform="translate(76 90) scale(0.75)">
+    <g clip-path="url(#bMarkClip)">
+      <rect x="0" y="0" width="64" height="64" fill="url(#bMarkBg)"/>
+      <rect x="0" y="0" width="64" height="64" fill="url(#bMarkIndigo)"/>
+      <rect x="0" y="0" width="64" height="64" fill="url(#bMarkEmerald)"/>
+      <path d="M 16.5 51.5 Q 26 53.8 35.5 51.5" fill="none" stroke="url(#bHorizonGrad)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M 11.5 29.5 C 19.5 28.2 25.4 34.2 28.8 44.6 Q 26 48.2 23.2 45.6 C 20.1 37.6 16.4 33.1 11.5 31.6 Q 10.1 30.6 11.5 29.5 Z" fill="url(#bDipGrad)"/>
+      <ellipse cx="26.4" cy="44.2" rx="4.4" ry="5.6" transform="rotate(-18 26.4 44.2)" fill="#1C1917" opacity="0.45"/>
+      <path d="M 23.5 44.8 C 27.5 31.0 35.5 16.5 47.1 13.1 A 4.62 4.62 0 1 1 49.9 21.9 C 40.5 24.8 33.5 34.0 28.5 46.2 Q 25.8 49.0 23.5 44.8 Z" fill="url(#bSurgeGrad)"/>
+      <circle cx="48.5" cy="17.5" r="2.2" fill="#FAFAF7"/>
+    </g>
+    <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="14.25" fill="none" stroke="url(#bMarkRim)" stroke-width="1.3"/>
   </g>
-  <text x="140" y="107" fill="#1C1917" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="-0.02em">ReBound</text>
+  <text x="138" y="124" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="30" letter-spacing="-1.2"><tspan font-weight="600" fill="#34D399">Re</tspan><tspan font-weight="800" fill="#FAFAF7" dx="-0.8">Bound</tspan></text>
 
-  <text x="72" y="236" fill="#1C1917" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-0.03em">Fell behind?</text>
-  <text x="72" y="302" fill="#1C1917" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-0.03em">Rebound.</text>
+  <!-- Left Column: Headline & Subline -->
+  <text x="76" y="256" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="-2.2" fill="#FAFAF7">Fell behind?</text>
+  <text x="76" y="328" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="62" font-weight="800" letter-spacing="-2.2" fill="url(#headlineGrad)">Rebound.</text>
 
-  <text x="72" y="370" fill="#1C1917" fill-opacity="0.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="400">This agent rebuilds your week. Tap approve,</text>
-  <text x="72" y="406" fill="#1C1917" fill-opacity="0.8" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="25" font-weight="400">and you're bound to finish.</text>
+  <text x="76" y="392" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="400" letter-spacing="-0.2" fill="#D6D3D1">This agent rebuilds your week.</text>
+  <text x="76" y="426" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" letter-spacing="-0.2" fill="#FAFAF7">You just tap approve.</text>
 
-  <rect x="632" y="72" width="496" height="486" rx="20" fill="#FAFAF7" stroke="#1C1917" stroke-opacity="0.14" stroke-width="1.5"/>
-
-  <text x="664" y="116" fill="#1C1917" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="700">This week</text>
-  <rect x="944" y="93" width="152" height="32" rx="16" fill="#4338CA"/>
-  <text x="1020" y="114" text-anchor="middle" fill="#FAFAF7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">1 session moved</text>
-
-  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#1C1917" fill-opacity="0.65" text-anchor="middle">
-    <text x="702" y="164">Mon</text>
-    <text x="791" y="164">Tue</text>
-    <text x="880" y="164">Wed</text>
-    <text x="969" y="164">Thu</text>
-    <text x="1058" y="164">Fri</text>
+  <!-- Left Column: Subtle Control Pill -->
+  <g transform="translate(76 484)">
+    <rect x="0" y="0" width="246" height="38" rx="19" fill="#FAFAF7" fill-opacity="0.05" stroke="#34D399" stroke-opacity="0.28" stroke-width="1"/>
+    <circle cx="22" cy="19" r="4.5" fill="#34D399"/>
+    <circle cx="22" cy="19" r="8.5" fill="#34D399" fill-opacity="0.20"/>
+    <text x="38" y="24" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="500" fill="#E7E5E4">You approve every change</text>
   </g>
 
-  <g fill="#1C1917" fill-opacity="0.03" stroke="#1C1917" stroke-opacity="0.08" stroke-width="1">
-    <rect x="664" y="180" width="76" height="246" rx="10"/>
-    <rect x="753" y="180" width="76" height="246" rx="10"/>
-    <rect x="842" y="180" width="76" height="246" rx="10"/>
-    <rect x="931" y="180" width="76" height="246" rx="10"/>
-    <rect x="1020" y="180" width="76" height="246" rx="10"/>
+  <!-- Right Column: Refined Product Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="640" y="84" width="484" height="462" rx="22" fill="url(#cardSurface)" stroke="url(#cardBorder)" stroke-width="1.2"/>
   </g>
 
-  <rect x="672" y="200" width="60" height="58" rx="8" fill="#0F766E"/>
-  <rect x="682" y="216" width="28" height="6" rx="3" fill="#FAFAF7" fill-opacity="0.9"/>
-  <rect x="682" y="230" width="40" height="5" rx="2.5" fill="#FAFAF7" fill-opacity="0.55"/>
+  <!-- Card Header -->
+  <circle cx="674" cy="116" r="5" fill="#34D399"/>
+  <circle cx="674" cy="116" r="9" fill="#34D399" fill-opacity="0.18"/>
+  <text x="692" y="121" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" letter-spacing="-0.2" fill="#FAFAF7">Week Rebuilt</text>
 
-  <rect x="761" y="254" width="60" height="58" rx="8" fill="none" stroke="#B45309" stroke-width="2.25" stroke-dasharray="5 4"/>
-  <rect x="771" y="274" width="26" height="6" rx="3" fill="#B45309" fill-opacity="0.45"/>
-  <rect x="771" y="288" width="38" height="5" rx="2.5" fill="#B45309" fill-opacity="0.3"/>
+  <rect x="962" y="102" width="134" height="28" rx="14" fill="#4338CA" fill-opacity="0.28" stroke="#6366F1" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="1029" y="120" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#E0E7FF">1 change ready</text>
 
-  <rect x="850" y="310" width="60" height="58" rx="8" fill="#0F766E"/>
-  <rect x="860" y="326" width="28" height="6" rx="3" fill="#FAFAF7" fill-opacity="0.9"/>
-  <rect x="860" y="340" width="40" height="5" rx="2.5" fill="#FAFAF7" fill-opacity="0.55"/>
+  <line x1="640" y1="148" x2="1124" y2="148" stroke="#FAFAF7" stroke-opacity="0.08" stroke-width="1"/>
 
-  <rect x="939" y="254" width="60" height="58" rx="8" fill="#4338CA"/>
-  <rect x="949" y="270" width="28" height="6" rx="3" fill="#FAFAF7" fill-opacity="0.95"/>
-  <rect x="949" y="284" width="40" height="5" rx="2.5" fill="#FAFAF7" fill-opacity="0.65"/>
+  <!-- Day Strip -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="600" letter-spacing="0.6">
+    <text x="708" y="180" text-anchor="middle" fill="#78716C">MON 9</text>
+    <text x="795" y="180" text-anchor="middle" fill="#A8A29E">TUE 10</text>
+    <text x="882" y="180" text-anchor="middle" fill="#78716C">WED 11</text>
+    <rect x="932" y="162" width="74" height="28" rx="8" fill="#0F766E" fill-opacity="0.45" stroke="#34D399" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="969" y="180" text-anchor="middle" fill="#FAFAF7" font-weight="700">THU 12</text>
+    <text x="1056" y="180" text-anchor="middle" fill="#78716C">FRI 13</text>
+  </g>
 
-  <rect x="1028" y="200" width="60" height="58" rx="8" fill="#0F766E"/>
-  <rect x="1038" y="216" width="28" height="6" rx="3" fill="#FAFAF7" fill-opacity="0.9"/>
-  <rect x="1038" y="230" width="40" height="5" rx="2.5" fill="#FAFAF7" fill-opacity="0.55"/>
+  <!-- Subtle Calendar Grid Lines -->
+  <g stroke="#FAFAF7" stroke-opacity="0.045" stroke-width="1">
+    <line x1="752" y1="204" x2="752" y2="452"/>
+    <line x1="839" y1="204" x2="839" y2="452"/>
+    <line x1="926" y1="204" x2="926" y2="452"/>
+    <line x1="1013" y1="204" x2="1013" y2="452"/>
+    <line x1="664" y1="240" x2="1100" y2="240"/>
+    <line x1="664" y1="312" x2="1100" y2="312"/>
+    <line x1="664" y1="384" x2="1100" y2="384"/>
+  </g>
 
-  <path d="M791 244 C791 186, 969 186, 969 240" fill="none" stroke="#B45309" stroke-width="3" stroke-linecap="round"/>
-  <path d="M961 233 L969 243 L977 233" fill="none" stroke="#B45309" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Source Session Card (Missed on Tue) -->
+  <g>
+    <rect x="670" y="248" width="190" height="88" rx="12" fill="#1C1917" fill-opacity="0.72" stroke="#78716C" stroke-opacity="0.65" stroke-width="1.3" stroke-dasharray="5 4"/>
+    <circle cx="687" cy="267" r="3.5" fill="#4338CA"/>
+    <text x="698" y="271" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.4" fill="#A8A29E">TUE · 6:00 PM</text>
+    <text x="846" y="271" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" fill="#78716C">Missed</text>
+    <text x="684" y="298" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="600" fill="#A8A29E">5K Tempo Run</text>
+    <line x1="684" y1="293" x2="788" y2="293" stroke="#78716C" stroke-width="1.3"/>
+    <text x="684" y="320" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" fill="#78716C">45 min · Marathon goal</text>
+  </g>
 
-  <line x1="664" y1="448" x2="1096" y2="448" stroke="#1C1917" stroke-opacity="0.1" stroke-width="1"/>
-  <text x="664" y="497" fill="#1C1917" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="600">Goal stays on track</text>
+  <!-- Destination Session Card (Rebounded to Thu) -->
+  <g>
+    <rect x="894" y="222" width="202" height="98" rx="14" fill="url(#newSessionFill)" stroke="url(#newSessionBorder)" stroke-width="1.5"/>
+    <rect x="903" y="236" width="3.5" height="70" rx="1.75" fill="#34D399"/>
+    <text x="916" y="246" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.5" fill="#34D399">THU · 7:30 AM</text>
+    <rect x="1044" y="233" width="40" height="18" rx="9" fill="#34D399"/>
+    <text x="1064" y="245.5" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="800" letter-spacing="0.4" fill="#1C1917">NEW</text>
+    <text x="916" y="275" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#FAFAF7">5K Tempo Run</text>
+    <text x="916" y="299" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#D1FAE5">45 min · Goal protected</text>
+  </g>
 
-  <rect x="948" y="466" width="148" height="48" rx="12" fill="#15803D"/>
-  <path d="M976 490 L982 496 L993 484" fill="none" stroke="#FAFAF7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="1004" y="496" fill="#FAFAF7" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700">Approve</text>
+  <!-- Rebound Trajectory Connector -->
+  <g>
+    <path d="M 765 344 C 786 388 818 404 842 404 C 896 404 956 376 988 332" fill="none" stroke="url(#arcTrajectory)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="842" cy="404" r="5" fill="#34D399"/>
+    <circle cx="842" cy="404" r="10" fill="#34D399" fill-opacity="0.22"/>
+    <path d="M 979 334 L 989 330 L 988 341" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Context Caption -->
+  <text x="882" y="438" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="500" fill="#A8A29E">Moved to open morning slot · Keeps weekly volume intact</text>
+
+  <!-- Card Footer & Approve Action -->
+  <line x1="640" y1="464" x2="1124" y2="464" stroke="#FAFAF7" stroke-opacity="0.08" stroke-width="1"/>
+
+  <text x="668" y="497" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="500" fill="#A8A29E">Weekly goal</text>
+  <text x="668" y="517" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#34D399">100% on track</text>
+
+  <rect x="876" y="483" width="86" height="44" rx="12" fill="#FAFAF7" fill-opacity="0.06" stroke="#FAFAF7" stroke-opacity="0.14" stroke-width="1"/>
+  <text x="919" y="510" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#E7E5E4">Edit</text>
+
+  <rect x="974" y="483" width="122" height="44" rx="12" fill="url(#approveBtnGrad)"/>
+  <path d="M 995 505 L 999.5 509.5 L 1008 500.5" fill="none" stroke="#1C1917" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="1016" y="510" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.5" font-weight="700" fill="#1C1917">Approve</text>
 </svg>
