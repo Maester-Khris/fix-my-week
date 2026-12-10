@@ -6,11 +6,12 @@ import { PeopleLikeYouCard } from "./PeopleLikeYouCard";
 interface Props {
   profile: ProfileData;
   peers: RankedPeer[];
+  peersLabel?: string;
   onChangeProfile: (next: ProfileData) => void;
   onRefreshPeers: () => void;
 }
 
-export function ProfilePage({ profile, peers, onChangeProfile, onRefreshPeers }: Props) {
+export function ProfilePage({ profile, peers, peersLabel, onChangeProfile, onRefreshPeers }: Props) {
   const [interestInput, setInterestInput] = useState("");
 
   function addInterest(raw: string) {
@@ -135,7 +136,7 @@ export function ProfilePage({ profile, peers, onChangeProfile, onRefreshPeers }:
         </div>
       </section>
 
-      <PeopleLikeYouCard peers={peers} onRefresh={onRefreshPeers} />
+      <PeopleLikeYouCard peers={peers} label={peersLabel} onRefresh={onRefreshPeers} />
     </div>
   );
 }

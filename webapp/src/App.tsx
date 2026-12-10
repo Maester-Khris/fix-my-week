@@ -9,7 +9,6 @@ import { Dashboard } from "./components/Dashboard";
 import { reducedMotion } from "./components/DayList";
 import { Landing } from "./components/Landing";
 import { loadProfile } from "./dashboardData";
-import { dayAndTime } from "./dates";
 import { rankPeers } from "./peers";
 
 const NOTHING_MOVED: ReadonlySet<string> = new Set();
@@ -74,6 +73,23 @@ export function App() {
     }
   }, []);
 
+  // Previous chat is a nice-to-have: failures are ignored.
+  const loadHistory = useCallback(() => {
+    const guestId = guest.get();
+    api
+      .getChat()
+      .then(({ messages: past }) => {
+        if (guest.get() !== guestId) return;
+        const restored = past.map((m, i): ChatMessage => ({
+          id: `history-${i}`,
+          kind: m.role,
+          text: m.role === "user" && m.text === "Check in on my week." ? "Agent check-in" : m.text,
+        }));
+        setMessages((prev) => [...restored, ...prev.filter((m) => !m.id.startsWith("history-"))]);
+      })
+      .catch(() => {});
+  }, []);
+
   const load = useCallback(() => {
     setLoading(true);
     setError(null);
@@ -82,10 +98,11 @@ export function App() {
       .then((loaded) => {
         setState(loaded);
         setMessages(initialMessages(loaded));
+        loadHistory();
       })
       .catch(fail)
       .finally(() => setLoading(false));
-  }, [fail]);
+  }, [fail, loadHistory]);
 
   useEffect(() => {
     if (guest.get()) load();
@@ -98,8 +115,9 @@ export function App() {
       await action();
     } catch (cause) {
       fail(cause);
-      if (cause instanceof ApiError && cause.status === 429) setCapped(true);
-      if (!isGone(cause) && kind === "decide") {
+      // A chat cap is separate from the check-in cap.
+      if (cause instanceof ApiError && cause.status === 429 && kind !== "chat") setCapped(true);
+      if (!isGone(cause) && (kind === "decide" || kind === "chat")) {
         setMessages((prev) => [
           ...prev.map((m): ChatMessage => (m.kind === "agent" && m.thinking ? { ...m, thinking: false } : m)),
           { id: msgId("error"), kind: "error", text: messageOf(cause) },
@@ -143,6 +161,7 @@ export function App() {
       setState(next);
       setMessages(initialMessages(next));
       setSessionKey((k) => k + 1);
+      loadHistory();
       window.scrollTo(0, 0);
     } catch (cause) {
       setError(messageOf(cause));
@@ -305,42 +324,41 @@ export function App() {
     });
 
   const sendMessage = (text: string) => {
-    const lower = text.toLowerCase();
-    let reply: string;
-
-    if (state?.proposal) {
-      reply =
-        "You have a proposal ready above — tap Approve new week or Reject, or run another Agent check-in anytime.";
-    } else if (capped) {
-      reply = "You've reached the check-in limit for this demo. Start a fresh demo below to run another check-in.";
-    } else if (lower.includes("how") || lower.includes("week") || lower.includes("progress")) {
-      const events = state?.events ?? [];
-      const done = events.filter((e) => e.status === "done").length;
-      const missed = events.filter((e) => e.status === "missed").length;
-      const upcoming = events.filter((e) => e.status === "planned").length;
-      reply = `You have ${done} done, ${missed} missed, and ${upcoming} upcoming sessions for "${state?.goal.title}". Tap Agent check-in below to propose moving missed sessions to open days.`;
-    } else if (lower.includes("who") || lower.includes("people") || lower.includes("like me") || lower.includes("recover")) {
-      const peers = rankPeers(loadProfile().interests, state ? [state.goal.title] : [], 2);
-      const summary = peers.map((p) => `${p.peer.name} (${p.peer.goal})`).join(" and ");
-      reply = `Seeded examples like ${summary} got back on track by spacing sessions across open days instead of cramming.`;
-    } else if (lower.includes("move") || lower.includes("rebuild")) {
-      const missed = (state?.events ?? []).filter((e) => e.status === "missed");
-      reply =
-        missed.length > 0
-          ? `I see ${missed.length} missed session${missed.length === 1 ? "" : "s"} (${missed
-              .map((e) => `${e.title} on ${dayAndTime(e.startsAt)}`)
-              .join(", ")}). Tap Agent check-in below and I'll propose open slots — nothing changes until you approve.`
-          : "You have no missed sessions right now. Tap Agent check-in anytime to check your schedule.";
-    } else {
-      reply =
-        "I rebuild schedules directly from your week. Tap Agent check-in below and I'll propose changes — nothing changes until you approve.";
-    }
-
-    setMessages((prev) => [
-      ...prev,
-      { id: msgId("user"), kind: "user", text },
-      { id: msgId("agent"), kind: "agent", text: reply },
-    ]);
+    if (busy !== null || !state) return;
+    const runId = checkInRunRef.current;
+    const pendingId = state.proposal?.id;
+    setMessages((prev) => [...prev, { id: msgId("user"), kind: "user", text }]);
+    void run("chat", async () => {
+      const { message: reply, ...next } = await api.chat(text);
+      if (checkInRunRef.current !== runId) return;
+      setState(next);
+      setAgentDone(false);
+      const proposal = next.proposal;
+      const isNew = proposal !== null && proposal.id !== pendingId;
+      if (proposal?.id !== pendingId) setMovedIds(NOTHING_MOVED);
+      setMessages((prev) => {
+        const list = prev.map((m): ChatMessage => {
+          if (m.kind === "proposal" && m.status === "pending" && m.proposal.id !== proposal?.id) {
+            return { ...m, status: "superseded" };
+          }
+          if (m.kind === "timeline" && m.decision === "pending" && m.proposal?.id !== proposal?.id) {
+            return { ...m, decision: "superseded", step: 4 };
+          }
+          return m;
+        });
+        list.push({ id: msgId("agent"), kind: "agent", text: reply });
+        if (proposal && isNew) {
+          list.push({
+            id: msgId("proposal"),
+            kind: "proposal",
+            proposal,
+            status: "pending",
+            oldTitles: titlesById(next),
+          });
+        }
+        return list;
+      });
+    });
   };
 
   const proposedSlots = useMemo<ProposedSlot[]>(() => {
@@ -365,7 +383,7 @@ export function App() {
   }, [state?.proposal, messages]);
 
   const agentStatus: AgentStatus =
-    busy === "checkin" || busy === "decide"
+    busy === "checkin" || busy === "decide" || busy === "chat"
       ? "thinking"
       : state?.proposal
         ? "waiting"

@@ -1,6 +1,7 @@
 // In-memory stand-in for the backend, used in dev when VITE_API_URL is unset.
 import type { Change, SessionEvent, State } from "../../shared/types";
-import { type Api, ApiError, guest } from "./api";
+import { type Api, ApiError, type ChatHistory, guest } from "./api";
+import { PEERS } from "./peers";
 
 const MAX_RUNS = 5;
 
@@ -37,6 +38,8 @@ export function createMockApi(): Api {
   let state: State | null = null;
   let guestId = "";
   let runs = 0;
+  let history: ChatHistory["messages"] = [];
+  let chats = 0;
 
   const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -52,8 +55,38 @@ export function createMockApi(): Api {
       await wait(400);
       state = seed();
       runs = 0;
+      chats = 0;
+      history = [];
       guestId = `mock-${Date.now()}`;
       return { ...structuredClone(state), guestId };
+    },
+
+    async chat(text) {
+      const s = current();
+      if (chats >= 20) throw new ApiError(429, "You've used all your chat messages for this demo.");
+      chats += 1;
+      await wait(1200);
+      const missed = s.events.filter((e) => e.status === "missed").length;
+      const message = `You have ${missed} missed session${missed === 1 ? "" : "s"}. Run an agent check-in and I'll propose new slots.`;
+      history.push({ role: "user", text }, { role: "agent", text: message });
+      return { ...structuredClone(current()), message };
+    },
+
+    async getChat() {
+      current();
+      return { messages: structuredClone(history) };
+    },
+
+    async getPeers() {
+      current();
+      return {
+        peers: PEERS.slice(0, 6).map(({ name, bio, interests, recoveryStory }) => ({
+          name,
+          bio,
+          interests: [...interests],
+          recoveryStory,
+        })),
+      };
     },
 
     async getState() {
