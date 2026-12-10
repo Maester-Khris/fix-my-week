@@ -3,11 +3,12 @@ import type { RankedPeer } from "../peers";
 interface Props {
   peers: RankedPeer[];
   compact?: boolean;
+  label?: string;
   onOpenProfile?: () => void;
   onRefresh?: () => void;
 }
 
-export function PeopleLikeYouCard({ peers, compact = false, onOpenProfile, onRefresh }: Props) {
+export function PeopleLikeYouCard({ peers, compact = false, label = "Example people (seeded for the demo)", onOpenProfile, onRefresh }: Props) {
   return (
     <section
       aria-labelledby={compact ? "people-dashboard-heading" : "people-profile-heading"}
@@ -21,7 +22,7 @@ export function PeopleLikeYouCard({ peers, compact = false, onOpenProfile, onRef
           >
             People like you
           </h2>
-          <p className="text-[11px] text-stone-500">Example people (seeded for the demo)</p>
+          <p className="text-[11px] text-stone-500">{label}</p>
         </div>
         {(onRefresh || onOpenProfile) && (
           <div className="flex items-center gap-2">
@@ -55,7 +56,7 @@ export function PeopleLikeYouCard({ peers, compact = false, onOpenProfile, onRef
           >
             <div className="flex flex-wrap items-center justify-between gap-1.5">
               <span className="text-sm font-bold text-ink">{peer.name}</span>
-              <span className="text-[11px] font-medium text-stone-500">{peer.goal}</span>
+              {peer.goal && <span className="text-[11px] font-medium text-stone-500">{peer.goal}</span>}
             </div>
 
             {!compact && <p className="text-xs text-stone-600">{peer.bio}</p>}

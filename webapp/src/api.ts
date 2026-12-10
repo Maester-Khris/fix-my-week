@@ -1,7 +1,20 @@
 import type { MessageResponse, ProposalAction, State, TryResponse } from "../../shared/types";
 import { createMockApi } from "./mock";
 
+export type ChatResponse = State & { message: string };
+
+export interface ChatHistory {
+  messages: { role: "user" | "agent"; text: string }[];
+}
+
+export interface PeersResponse {
+  peers: { name: string; bio: string; interests: string[]; recoveryStory: string }[];
+}
+
 export interface Api {
+  chat(text: string): Promise<ChatResponse>;
+  getChat(): Promise<ChatHistory>;
+  getPeers(): Promise<PeersResponse>;
   tryIt(): Promise<TryResponse>;
   getState(): Promise<State>;
   toggle(eventId: string): Promise<State>;
@@ -58,6 +71,9 @@ function createHttpApi(baseUrl: string): Api {
   }
 
   return {
+    chat: (text) => request<ChatResponse>("POST", "/api/chat", { text }),
+    getChat: () => request<ChatHistory>("GET", "/api/chat"),
+    getPeers: () => request<PeersResponse>("GET", "/api/peers"),
     tryIt: () => request<TryResponse>("POST", "/api/try"),
     getState: () => request<State>("GET", "/api/state"),
     toggle: (id) => request<State>("POST", `/api/events/${encodeURIComponent(id)}/check`),

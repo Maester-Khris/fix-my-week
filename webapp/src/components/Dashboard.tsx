@@ -1,5 +1,6 @@
-import { type FormEvent, useMemo, useRef, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import type { ProposalAction, SessionEvent, State } from "../../../shared/types";
+import { api } from "../api";
 import {
   computeDashboardStats,
   type GoalReminder,
@@ -14,7 +15,7 @@ import {
   type TrackedGoal,
 } from "../dashboardData";
 import { dateInputToIso, offsetDateKey, toLocalDateKey } from "../dates";
-import { PEERS, rankPeers, takeRankedPeers } from "../peers";
+import { PEERS, type RankedPeer, rankPeers, takeRankedPeers } from "../peers";
 import { AgentChat, type Busy, type ChatMessage } from "./AgentChat";
 import type { AgentStatus } from "./AgentHeader";
 import { CalendarView, type ProposedSlot } from "./CalendarView";
@@ -116,7 +117,26 @@ export function Dashboard({
 
   const activeEntry = allGoals.find((g) => g.goal.id === selectedGoalId) ?? allGoals[0];
   const dashboardStats = useMemo(() => computeDashboardStats(allGoals), [allGoals]);
-  const rankedPeers = useMemo(
+  const [matchedPeers, setMatchedPeers] = useState<RankedPeer[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    api
+      .getPeers()
+      .then(({ peers }) => {
+        if (!active) return;
+        setMatchedPeers(
+          peers.map((peer) => ({ peer: { ...peer, goal: "" }, sharedInterests: [], matchedWords: [], score: 0 })),
+        );
+        setPeerOffset(0);
+      })
+      .catch(() => {}); // keep the local list
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const localPeers = useMemo(
     () =>
       rankPeers(
         profile.interests,
@@ -125,6 +145,8 @@ export function Dashboard({
       ),
     [profile.interests, allGoals],
   );
+  const rankedPeers = matchedPeers.length > 0 ? matchedPeers : localPeers;
+  const peersLabel = matchedPeers.length > 0 ? "Matched with pgvector · seeded example people" : undefined;
   const visiblePeers = useMemo(() => takeRankedPeers(rankedPeers, peerOffset, 3), [rankedPeers, peerOffset]);
 
   const activeGoalReminders = useMemo(
@@ -378,6 +400,7 @@ export function Dashboard({
           <ProfilePage
             profile={profile}
             peers={visiblePeers}
+            peersLabel={peersLabel}
             onChangeProfile={handleUpdateProfile}
             onRefreshPeers={handleRefreshPeers}
           />
@@ -403,6 +426,7 @@ export function Dashboard({
                 <PeopleLikeYouCard
                   peers={visiblePeers}
                   compact
+                  label={peersLabel}
                   onOpenProfile={() => setActiveTab("profile")}
                   onRefresh={handleRefreshPeers}
                 />

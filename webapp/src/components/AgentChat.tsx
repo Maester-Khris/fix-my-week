@@ -5,7 +5,7 @@ import { AgentHeader, type AgentStatus } from "./AgentHeader";
 import { AgentTimeline, type TimelineMessage } from "./AgentTimeline";
 import { reducedMotion } from "./DayList";
 
-export type Busy = "toggle" | "checkin" | "decide" | null;
+export type Busy = "toggle" | "checkin" | "decide" | "chat" | null;
 
 export type ChatMessage =
   | { id: string; kind: "user"; text: string }
@@ -69,13 +69,13 @@ export function AgentChat({
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const text = draft.trim();
-    if (!text) return;
+    if (!text || busy !== null) return;
     onSendMessage(text);
     setDraft("");
   }
 
   const restartNeeded = capped && !activeProposalId;
-  const isWorking = busy === "checkin" || busy === "decide";
+  const isWorking = busy === "checkin" || busy === "decide" || busy === "chat";
 
   return (
     <aside
@@ -276,7 +276,8 @@ export function AgentChat({
               key={prompt}
               type="button"
               onClick={() => onSendMessage(prompt)}
-              className="rounded-full border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-stone-700 transition hover:border-stone-300 hover:bg-stone-50"
+              disabled={busy !== null || starting}
+              className="disabled:opacity-60 rounded-full border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-stone-700 transition hover:border-stone-300 hover:bg-stone-50"
             >
               {prompt}
             </button>
@@ -309,6 +310,7 @@ export function AgentChat({
           <input
             id="agent-chat-input"
             type="text"
+            maxLength={500}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Ask about your week..."
@@ -316,7 +318,7 @@ export function AgentChat({
           />
           <button
             type="submit"
-            disabled={!draft.trim()}
+            disabled={!draft.trim() || busy !== null}
             className="shrink-0 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-stone-800 disabled:opacity-40"
           >
             Send
