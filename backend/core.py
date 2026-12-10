@@ -1,10 +1,12 @@
 """Contract models (mirror shared/types.ts), ownership check and state loading."""
 
+import os
 from datetime import date, datetime
 from typing import Literal
 from uuid import UUID
 from zoneinfo import ZoneInfo
 
+import httpx
 from fastapi import Header, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -95,8 +97,59 @@ class Owner(BaseModel):
     goal_id: UUID
 
 
-def current_owner(x_guest_id: str | None = Header(default=None)) -> Owner:
-    """A guest id only reaches guest profiles, never signed-in users or peers."""
+class AuthUser(BaseModel):
+    id: UUID
+    name: str
+
+
+def verify_token(authorization: str) -> AuthUser:
+    """Ask Supabase Auth who the bearer token belongs to."""
+    scheme, _, token = authorization.partition(" ")
+    if scheme.lower() != "bearer" or not token.strip():
+        raise HTTPException(401, "unknown user")
+    url = os.environ.get("SUPABASE_URL", "").rstrip("/")
+    key = os.environ.get("SUPABASE_PUBLISHABLE_KEY", "")
+    if not url or not key:
+        raise HTTPException(503, "sign-in is not configured")
+    try:
+        response = httpx.get(
+            f"{url}/auth/v1/user",
+            headers={"apikey": key, "Authorization": f"Bearer {token.strip()}"},
+            timeout=10,
+        )
+    except (httpx.HTTPError, UnicodeError):
+        raise HTTPException(502, "Could not check your sign-in. Please try again.") from None
+    if response.status_code in (400, 401, 403, 404):
+        raise HTTPException(401, "unknown user")
+    if response.status_code != 200:
+        raise HTTPException(502, "Could not check your sign-in. Please try again.")
+    user = response.json()
+    name = (user.get("user_metadata") or {}).get("full_name")
+    return AuthUser(id=user["id"], name=str(name or "Runner")[:100])
+
+
+def owner_by_auth_user(auth_user_id: UUID) -> Owner | None:
+    with db.pool.connection() as conn:
+        row = conn.execute(
+            """select p.id as profile_id, g.id as goal_id
+                 from profiles p join goals g on g.profile_id = p.id
+                where p.auth_user_id = %s and not p.is_peer
+                order by g.created_at limit 1""",
+            (auth_user_id,),
+        ).fetchone()
+    return Owner(**row) if row else None
+
+
+def current_owner(
+    x_guest_id: str | None = Header(default=None),
+    authorization: str | None = Header(default=None),
+) -> Owner:
+    """A bearer token wins. A guest id only reaches guest profiles, never signed-in users or peers."""
+    if authorization is not None:
+        owner = owner_by_auth_user(verify_token(authorization).id)
+        if owner is None:
+            raise HTTPException(401, "unknown user")
+        return owner
     try:
         guest_id = UUID(x_guest_id or "")
     except ValueError:

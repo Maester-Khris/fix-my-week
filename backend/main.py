@@ -10,7 +10,7 @@ from time import monotonic
 from uuid import UUID
 
 import psycopg
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 
 import agent
@@ -27,6 +27,8 @@ from core import (
     TryResponse,
     current_owner,
     load_state,
+    owner_by_auth_user,
+    verify_token,
 )
 from embeddings import embed, profile_text
 
@@ -126,25 +128,49 @@ def demo_embedding() -> str | None:
         return None
 
 
-@app.post("/api/try", dependencies=[Depends(rate_limit("try"))])
-def try_it() -> TryResponse:
+def create_demo_profile(name: str, auth_user_id: UUID | None = None) -> tuple[UUID, UUID] | None:
+    """A new profile with the demo goal. None if this signed-in user already has a profile."""
     now = datetime.now(TZ)
     embedding = demo_embedding()  # before taking a database connection
     with db.pool.connection() as conn, conn.transaction():
-        guest_id = conn.execute(
-            """insert into profiles (name, bio, interests, embedding)
-               values (%s, %s, %s, %s::vector) returning id""",
-            ("Guest", DEMO_BIO, DEMO_INTERESTS, embedding),
-        ).fetchone()["id"]
+        profile = conn.execute(
+            """insert into profiles (name, bio, interests, embedding, auth_user_id)
+               values (%s, %s, %s, %s::vector, %s)
+               on conflict (auth_user_id) do nothing returning id""",
+            (name, DEMO_BIO, DEMO_INTERESTS, embedding, auth_user_id),
+        ).fetchone()
+        if profile is None:
+            return None
         goal_id = conn.execute(
             "insert into goals (profile_id, title, target_date) values (%s, %s, %s) returning id",
-            (guest_id, DEMO_GOAL, now.date() + timedelta(weeks=5)),
+            (profile["id"], DEMO_GOAL, now.date() + timedelta(weeks=5)),
         ).fetchone()["id"]
         for title, starts_at, status in demo_sessions(now):
             conn.execute(
                 "insert into events (goal_id, title, starts_at, status) values (%s, %s, %s, %s)",
                 (goal_id, title, starts_at, status),
             )
+    return profile["id"], goal_id
+
+
+@app.post("/api/me", dependencies=[Depends(rate_limit("me"))])
+def me(authorization: str | None = Header(default=None)) -> State:
+    user = verify_token(authorization or "")
+    owner = owner_by_auth_user(user.id)
+    if owner is None:
+        create_demo_profile(user.name, user.id)
+        owner = owner_by_auth_user(user.id)  # also covers a parallel first request
+    if owner is None:
+        raise HTTPException(500, "could not create your profile")
+    return load_state(owner.goal_id)
+
+
+@app.post("/api/try", dependencies=[Depends(rate_limit("try"))])
+def try_it() -> TryResponse:
+    created = create_demo_profile("Guest")
+    if created is None:  # unreachable: guests have no auth_user_id to conflict on
+        raise HTTPException(500, "could not create a guest")
+    guest_id, goal_id = created
     return TryResponse(guestId=str(guest_id), **load_state(goal_id).model_dump())
 
 
