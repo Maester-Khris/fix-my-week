@@ -1,0 +1,647 @@
+[
+  {
+    "name": "Marcus",
+    "bio": "34-year-old ER nurse working night shifts who runs to unwind after long shifts.",
+    "interests": [
+      "running",
+      "endurance",
+      "shift-work"
+    ],
+    "goal": "run 5k three times a week",
+    "tracking": "days",
+    "recovery_story": "Double shifts erased his morning runs for three weeks. He now books a 20-minute treadmill session at 2 PM before each night shift."
+  },
+  {
+    "name": "Elena",
+    "bio": "28-year-old freelance graphic designer training for her first half marathon while managing client deadlines.",
+    "interests": [
+      "running",
+      "endurance",
+      "consistency"
+    ],
+    "goal": "complete a half marathon in under two hours",
+    "tracking": "days",
+    "recovery_story": "Missed two long runs during a website launch crunch. Blocked Saturday 6 AM as sacred long-run time and moved client calls to Sunday afternoons."
+  },
+  {
+    "name": "Darius",
+    "bio": "41-year-old high school teacher and dad of twins who squeezes runs into lunch breaks.",
+    "interests": [
+      "running",
+      "consistency",
+      "parenting"
+    ],
+    "goal": "run 30 minutes daily",
+    "tracking": "days",
+    "recovery_story": "Stopped entirely during December concerts and grading. Committed to 20-minute lunch loops around the track, rain or shine, with a colleague as accountability partner."
+  },
+  {
+    "name": "Priya",
+    "bio": "26-year-old software engineer who uses running as a mental reset after debugging sessions.",
+    "interests": [
+      "running",
+      "coding",
+      "mindfulness",
+      "stress-management"
+    ],
+    "goal": "build a consistent running habit to clear her head after work",
+    "tracking": "days",
+    "recovery_story": "She stopped running for a month during an on-call rotation. She now runs at 6:15 AM on off-call days and lays out her shoes the night before."
+  },
+  {
+    "name": "Jalen",
+    "bio": "39-year-old postal carrier walking 15k steps daily who adds structured running for cardio variety.",
+    "interests": [
+      "running",
+      "walking",
+      "recovery",
+      "endurance"
+    ],
+    "goal": "add three dedicated run days to walking routine",
+    "tracking": "steps",
+    "recovery_story": "His knees got sore after he added mileage too quickly. He moved to easy run-walk sessions on Tuesday, Thursday and Saturday, with rest days in between."
+  },
+  {
+    "name": "Sofia",
+    "bio": "31-year-old travel nurse on 13-week contracts who maintains running across time zones and hospitals.",
+    "interests": [
+      "running",
+      "travel",
+      "consistency",
+      "shift-work"
+    ],
+    "goal": "run 4 times weekly regardless of assignment location",
+    "tracking": "days",
+    "recovery_story": "She lost her rhythm moving between assignments in different states. She now picks a 3-mile loop before each move and puts four runs on her calendar as soon as the shift roster arrives."
+  },
+  {
+    "name": "Mateo",
+    "bio": "30-year-old ultramarathoner and software engineer bridging running and coding with Strava API side project.",
+    "interests": [
+      "running",
+      "endurance",
+      "coding",
+      "side-projects"
+    ],
+    "goal": "build Strava analytics tool and run 50-mile week",
+    "tracking": "days",
+    "recovery_story": "Coding killed long runs. Moved 20-miler to Saturday 5 AM, coded 7-10 PM, used run commute for API design thinking."
+  },
+  {
+    "name": "Xavi",
+    "bio": "34-year-old trail runner and guitar teacher juggling race training with fingerstyle practice.",
+    "interests": [
+      "running",
+      "endurance",
+      "guitar",
+      "teaching"
+    ],
+    "goal": "finish 50k trail race and master 10 fingerstyle arrangements",
+    "tracking": "days",
+    "recovery_story": "A packed teaching calendar squeezed out both habits. He now runs on Tuesday and Thursday mornings and practices fingerstyle for 30 minutes before his first lesson on other days."
+  },
+  {
+    "name": "Kenji",
+    "bio": "29-year-old calisthenics enthusiast and barista who practices muscle-ups on park rings before shifts.",
+    "interests": [
+      "strength",
+      "calisthenics",
+      "pull-ups",
+      "shift-work"
+    ],
+    "goal": "achieve 10 strict pull-ups and 3 muscle-ups",
+    "tracking": "days",
+    "recovery_story": "Plateaued at 6 pull-ups for months. Added weighted negatives (3x3) on Mon/Thu and grease-the-groove practice throughout bar shifts."
+  },
+  {
+    "name": "Aisha",
+    "bio": "36-year-old mom of three who fits bodyweight circuits between school pickup and dinner prep.",
+    "interests": [
+      "strength",
+      "push-ups",
+      "consistency",
+      "parenting"
+    ],
+    "goal": "complete 50 push-ups daily in broken sets",
+    "tracking": "days",
+    "recovery_story": "Her routine vanished when all three kids were home full-time. She moved a 10-minute circuit to 7 AM, before the household gets busy."
+  },
+  {
+    "name": "Rafael",
+    "bio": "33-year-old construction foreman using bodyweight training to balance out repetitive job-site work.",
+    "interests": [
+      "strength",
+      "calisthenics",
+      "pull-ups",
+      "recovery"
+    ],
+    "goal": "rebuild steady pull-up strength and shoulder mobility",
+    "tracking": "days",
+    "recovery_story": "A sore shoulder forced him to pause pull-ups and get it checked. He now does the light routine his physio approved at 6 AM on Monday, Wednesday and Friday."
+  },
+  {
+    "name": "Mei",
+    "bio": "24-year-old grad student preparing for qualifying exams who uses calisthenics as study breaks.",
+    "interests": [
+      "strength",
+      "calisthenics",
+      "push-ups",
+      "exam-prep"
+    ],
+    "goal": "hit 20 strict push-ups and 5 pull-ups by defense date",
+    "tracking": "days",
+    "recovery_story": "She stopped training entirely during comprehensive exams. She now does one 10-minute circuit after her second study block each afternoon."
+  },
+  {
+    "name": "Tyler",
+    "bio": "38-year-old airline pilot maintaining strength across hotel rooms and layovers with minimal equipment.",
+    "interests": [
+      "strength",
+      "calisthenics",
+      "travel",
+      "consistency"
+    ],
+    "goal": "full-body bodyweight routine 4x weekly in hotel rooms",
+    "tracking": "days",
+    "recovery_story": "Inconsistent for months due to irregular schedules. Created three 15-min routines (push/pull/legs) and assigned each to specific layover durations (short/medium/long)."
+  },
+  {
+    "name": "Zara",
+    "bio": "28-year-old calisthenics coach learning Spanish to teach at Mexico City retreat center.",
+    "interests": [
+      "strength",
+      "calisthenics",
+      "language-learning",
+      "teaching"
+    ],
+    "goal": "teach bodyweight workshop in Spanish by October",
+    "tracking": "days",
+    "recovery_story": "Coaching hours left zero study time. Swapped 30-min evening scroll for Spanish verbs, labeled gym equipment in Spanish."
+  },
+  {
+    "name": "Zane",
+    "bio": "28-year-old self-taught learner studying Japanese while keeping up a push-up habit.",
+    "interests": [
+      "language-learning",
+      "vocabulary",
+      "strength",
+      "push-ups"
+    ],
+    "goal": "pass JLPT N3 this year and do push-ups five days a week",
+    "tracking": "days",
+    "recovery_story": "Long flashcard sessions kept pushing his push-ups off the day. He now does three easy sets between review blocks at 7 PM on weekdays."
+  },
+  {
+    "name": "Leila",
+    "bio": "27-year-old frontend developer building a habit-tracking app while preparing for big tech interviews.",
+    "interests": [
+      "coding",
+      "side-projects",
+      "interview-prep",
+      "system-design"
+    ],
+    "goal": "launch habit-tracking MVP and solve 150 LeetCode medium",
+    "tracking": "days",
+    "recovery_story": "Burned out grinding LeetCode 3 hrs nightly. Switched to 90-min morning deep work (app) + 45-min evening LeetCode (2 medium), weekends for system design."
+  },
+  {
+    "name": "Samir",
+    "bio": "31-year-old backend engineer creating a meal-planning SaaS while studying distributed systems.",
+    "interests": [
+      "coding",
+      "side-projects",
+      "system-design"
+    ],
+    "goal": "ship meal-planning MVP and master distributed systems patterns",
+    "tracking": "days",
+    "recovery_story": "Feature creep stalled launch for months. Imposed 2-week sprint cycles with hard scope freeze, Friday demo to friend for accountability."
+  },
+  {
+    "name": "Yuki",
+    "bio": "25-year-old new grad building a language-exchange platform while interviewing for developer roles.",
+    "interests": [
+      "coding",
+      "side-projects",
+      "interview-prep",
+      "language-learning"
+    ],
+    "goal": "ship a language-exchange beta and complete 5 mock system design interviews",
+    "tracking": "days",
+    "recovery_story": "Interview prep ate all side project time. Blocked Tue/Thu 7-9 PM exclusively for side project, moved LeetCode to Saturday 3-hour block."
+  },
+  {
+    "name": "Fatima",
+    "bio": "35-year-old devops engineer building internal tooling dashboard while studying for AWS certification.",
+    "interests": [
+      "coding",
+      "side-projects",
+      "exam-prep",
+      "system-design"
+    ],
+    "goal": "deploy dashboard to production and pass AWS Solutions Architect",
+    "tracking": "days",
+    "recovery_story": "Certification study crowded out coding. Moved study to 30-min lunch micro-sessions (Anki), reserved 2-hour Sunday blocks for dashboard features."
+  },
+  {
+    "name": "Andre",
+    "bio": "29-year-old designer-turned-developer crafting a portfolio site and prepping for frontend interviews.",
+    "interests": [
+      "coding",
+      "side-projects",
+      "interview-prep",
+      "design"
+    ],
+    "goal": "launch polished portfolio and nail 10 frontend system design mocks",
+    "tracking": "days",
+    "recovery_story": "Perfectionism delayed portfolio for a year. Set 'good enough' criteria per component, shipped weekly iterations Friday 5 PM regardless of polish."
+  },
+  {
+    "name": "Chloe",
+    "bio": "32-year-old product manager learning to code by building a personal finance tracker for her own use.",
+    "interests": [
+      "coding",
+      "side-projects",
+      "interview-prep"
+    ],
+    "goal": "build functional finance tracker and solve 100 Python LeetCode",
+    "tracking": "days",
+    "recovery_story": "Tutorial hell consumed months. Committed to 'no tutorial Tuesdays' — only building features, referencing docs only when stuck."
+  },
+  {
+    "name": "Rohan",
+    "bio": "37-year-old engineering manager keeping hands-on with a weekend-only open-source contribution streak.",
+    "interests": [
+      "coding",
+      "side-projects",
+      "system-design",
+      "teaching"
+    ],
+    "goal": "merge 24 PRs to open-source projects and mentor 3 contributors",
+    "tracking": "days",
+    "recovery_story": "Management meetings erased his coding time. He now protects Saturday 9 AM to noon for code only, with email and chat switched off."
+  },
+  {
+    "name": "Isabel",
+    "bio": "26-year-old ICU nurse learning Spanish to communicate with patient families during night shifts.",
+    "interests": [
+      "language-learning",
+      "speaking",
+      "shift-work",
+      "vocabulary"
+    ],
+    "goal": "reach conversational Spanish for patient interactions",
+    "tracking": "days",
+    "recovery_story": "Streak broke at 89 days during ICU surge. Switched to 10-min Anki reviews during charting downtime, added 30-min iTalki session Sunday mornings."
+  },
+  {
+    "name": "Hiroshi",
+    "bio": "40-year-old import-export coordinator studying Japanese for business trips to Osaka and Tokyo.",
+    "interests": [
+      "language-learning",
+      "vocabulary",
+      "travel",
+      "speaking"
+    ],
+    "goal": "achieve JLPT N3 and handle supplier negotiations in Japanese",
+    "tracking": "days",
+    "recovery_story": "Textbook fatigue killed momentum at N4. Replaced grammar drills with native podcasts during commute, scheduled 2 weekly language-exchange calls with Osaka contacts."
+  },
+  {
+    "name": "Amara",
+    "bio": "23-year-old au pair in Paris learning French while caring for toddlers and exploring the city.",
+    "interests": [
+      "language-learning",
+      "speaking",
+      "vocabulary",
+      "parenting"
+    ],
+    "goal": "hold 20-minute conversations with host family without English",
+    "tracking": "days",
+    "recovery_story": "Defaulted to English with host parents. Negotiated 'French only' dinners Mon/Wed/Fri, used meal prep time for vocabulary flashcards."
+  },
+  {
+    "name": "Diego",
+    "bio": "34-year-old chef learning Italian to read authentic recipes and stage in Bologna next year.",
+    "interests": [
+      "language-learning",
+      "vocabulary",
+      "travel",
+      "cooking"
+    ],
+    "goal": "read Italian cookbooks fluently and pass B1 exam",
+    "tracking": "days",
+    "recovery_story": "Studying only with an app left his speaking weak. He now narrates recipe steps in Italian during Monday dinner prep and joins a conversation class every other Sunday."
+  },
+  {
+    "name": "Ling",
+    "bio": "28-year-old data scientist maintaining Mandarin heritage language while prepping for HSK 5.",
+    "interests": [
+      "language-learning",
+      "reading",
+      "writing",
+      "exam-prep"
+    ],
+    "goal": "pass HSK 5 and read Chinese tech blogs without translation",
+    "tracking": "days",
+    "recovery_story": "Handwriting drills felt pointless and she stopped studying for weeks. She now reads one Chinese tech article with a pop-up dictionary at lunch each weekday."
+  },
+  {
+    "name": "Kwame",
+    "bio": "31-year-old diplomat's spouse learning Arabic for upcoming posting to Amman with two kids.",
+    "interests": [
+      "language-learning",
+      "speaking",
+      "parenting",
+      "travel"
+    ],
+    "goal": "functional Arabic for market navigation and school meetings",
+    "tracking": "days",
+    "recovery_story": "Kids' schedules fragmented study. Created family 'Arabic hour' Saturday mornings — cartoons, games, labeling house items together."
+  },
+  {
+    "name": "Saskia",
+    "bio": "39-year-old polyglot hobbyist adding Swedish as 6th language using comprehensible input method.",
+    "interests": [
+      "language-learning",
+      "reading",
+      "fiction",
+      "consistency"
+    ],
+    "goal": "read Swedish crime novels and understand SVT news",
+    "tracking": "days",
+    "recovery_story": "Heavy grammar study had burned her out on earlier languages. She now spends 30 minutes after dinner each day on easy Swedish books and podcasts."
+  },
+  {
+    "name": "Elias",
+    "bio": "30-year-old high school English teacher reading 50 books a year while modeling habits for students.",
+    "interests": [
+      "reading",
+      "writing",
+      "teaching",
+      "consistency"
+    ],
+    "goal": "read 50 books and write 250-word reflections on each",
+    "tracking": "days",
+    "recovery_story": "Grading papers replaced reading for months. Assigned himself 'reading homework' — 20 pages before bed, phone in kitchen, logged in Goodreads like student assignments."
+  },
+  {
+    "name": "Mara",
+    "bio": "27-year-old aspiring novelist drafting fantasy trilogy during early mornings before barista shifts.",
+    "interests": [
+      "writing",
+      "fiction",
+      "consistency"
+    ],
+    "goal": "complete 90k-word first draft of fantasy novel",
+    "tracking": "days",
+    "recovery_story": "Perfectionism stalled at chapter 3. Adopted 'zero draft' rule: 500 messy words daily 5-6 AM, no editing until 'The End', tracked in spreadsheet."
+  },
+  {
+    "name": "Jonah",
+    "bio": "44-year-old corporate lawyer building nonfiction reading habit to escape case law fatigue.",
+    "interests": [
+      "reading",
+      "nonfiction",
+      "writing"
+    ],
+    "goal": "read 24 nonfiction books via audiobook during commute",
+    "tracking": "days",
+    "recovery_story": "Switched firms, commute halved. Moved listening to 30-min lunch walks and dishwashing, kept 1.5x speed for density."
+  },
+  {
+    "name": "Tara",
+    "bio": "25-year-old PhD candidate who journals each morning to settle her thoughts before dissertation writing.",
+    "interests": [
+      "writing",
+      "reading",
+      "journaling",
+      "stress-management"
+    ],
+    "goal": "write 3 morning pages daily and finish dissertation chapter monthly",
+    "tracking": "days",
+    "recovery_story": "Skipped pages during conference travel. Packed tiny notebook, wrote 1 page in airport/taxi/hotel — 'something > nothing' rule."
+  },
+  {
+    "name": "Felix",
+    "bio": "33-year-old librarian curating personal reading challenge across genres and centuries.",
+    "interests": [
+      "reading",
+      "fiction",
+      "nonfiction"
+    ],
+    "goal": "complete 52-book challenge: 1 classic, 1 debut, 1 translation monthly",
+    "tracking": "days",
+    "recovery_story": "He fell eight books behind by July. He now reads library staff picks for 20 minutes every day at lunch."
+  },
+  {
+    "name": "Greta",
+    "bio": "29-year-old copywriter drafting memoir essays in stolen moments between client deadlines.",
+    "interests": [
+      "writing",
+      "reading",
+      "journaling",
+      "nonfiction"
+    ],
+    "goal": "publish 12 personal essays and query memoir to agents",
+    "tracking": "days",
+    "recovery_story": "Client work consumed all creative energy. Negotiated 'no meetings Wednesday' with boss, wrote 8-11 AM, submitted one essay monthly to paid markets."
+  },
+  {
+    "name": "Lena",
+    "bio": "32-year-old polyglot novelist writing in English, translating to German, learning Korean for research.",
+    "interests": [
+      "writing",
+      "fiction",
+      "language-learning",
+      "reading"
+    ],
+    "goal": "finish Korean historical novel draft and translate to German",
+    "tracking": "days",
+    "recovery_story": "Translation perfectionism stalled draft. Wrote 'ugly first draft' English only, separate 30-min translation sessions Thursday nights."
+  },
+  {
+    "name": "Aya",
+    "bio": "32-year-old ER resident who uses short breathing breaks to stay grounded on busy shifts.",
+    "interests": [
+      "meditation",
+      "mindfulness",
+      "stress-management",
+      "shift-work"
+    ],
+    "goal": "take three 5-minute breathing breaks per shift",
+    "tracking": "days",
+    "recovery_story": "She forgot her breaks entirely during a run of hectic shifts. She now ties one to the start, middle and end of each shift with a phone reminder."
+  },
+  {
+    "name": "Boris",
+    "bio": "47-year-old long-haul trucker building a steadier bedtime routine in his sleeper cab.",
+    "interests": [
+      "sleep",
+      "health",
+      "shift-work",
+      "travel"
+    ],
+    "goal": "keep a regular wind-down and leave time for a full night of sleep",
+    "tracking": "days",
+    "recovery_story": "A changing route schedule wrecked his bedtime routine. He now plans each day's driving so a 30-minute wind-down comes before every sleep break."
+  },
+  {
+    "name": "Darnell",
+    "bio": "35-year-old firefighter on a 24/48 schedule who balances training with rest.",
+    "interests": [
+      "health",
+      "recovery",
+      "shift-work",
+      "sleep"
+    ],
+    "goal": "plan training around shifts and take rest days seriously",
+    "tracking": "days",
+    "recovery_story": "He trained hard straight after rough shifts and ran himself down. He now keeps the day after a shift for walking and mobility and lifts on the second day off."
+  },
+  {
+    "name": "Farid",
+    "bio": "28-year-old call center agent who takes walking meditation breaks to reset between calls.",
+    "interests": [
+      "meditation",
+      "walking",
+      "stress-management",
+      "mindfulness"
+    ],
+    "goal": "take two 10-minute walking meditations per shift",
+    "tracking": "days",
+    "recovery_story": "He skipped breaks whenever call volume spiked. He now blocks both breaks on his calendar at the start of each shift."
+  },
+  {
+    "name": "Henrik",
+    "bio": "42-year-old software architect preventing burnout with digital sunset and weekend analog only.",
+    "interests": [
+      "mindfulness",
+      "sleep",
+      "health",
+      "coding"
+    ],
+    "goal": "no screens after 9 PM, fully analog Saturdays",
+    "tracking": "days",
+    "recovery_story": "Doom-scrolling until midnight daily. Bought alarm clock, phone charges in kitchen, Saturday 'analog box' for devices until Sunday noon."
+  },
+  {
+    "name": "Sam",
+    "bio": "26-year-old meditation app developer running mindfully without headphones for product research.",
+    "interests": [
+      "meditation",
+      "mindfulness",
+      "running",
+      "coding"
+    ],
+    "goal": "take three mindful runs a week and ship a meditation timer feature",
+    "tracking": "days",
+    "recovery_story": "Feature creep ate his running time. He cut the scope to a timer and breath pacer and moved his runs to 7 AM on Monday, Wednesday and Friday."
+  },
+  {
+    "name": "Wren",
+    "bio": "25-year-old jazz singer who studies French lyrics and uses walking meditation to feel calmer before shows.",
+    "interests": [
+      "music-practice",
+      "singing",
+      "meditation",
+      "mindfulness",
+      "stress-management"
+    ],
+    "goal": "perform a full French jazz set with confidence",
+    "tracking": "days",
+    "recovery_story": "Stage nerves led her to put off rehearsing for weeks. She now takes a 10-minute walking meditation at 5 PM and rehearses one French song right after."
+  },
+  {
+    "name": "Ingrid",
+    "bio": "24-year-old conservatory violinist practicing 3 hours daily while auditioning for orchestra positions.",
+    "interests": [
+      "music-practice",
+      "strings",
+      "performance",
+      "recovery"
+    ],
+    "goal": "win professional orchestra audition by spring season",
+    "tracking": "days",
+    "recovery_story": "Marathon practice days left her shoulder sore and she had to stop and get advice. She now splits practice into three shorter sessions with rest between them."
+  },
+  {
+    "name": "Jamal",
+    "bio": "31-year-old jazz guitarist gigging weekends and woodshedding standards for jam sessions.",
+    "interests": [
+      "music-practice",
+      "guitar",
+      "performance"
+    ],
+    "goal": "memorize 50 jazz standards and fluidly improvise over changes",
+    "tracking": "days",
+    "recovery_story": "Gig prep crowded out woodshedding. Reserved Tue/Thu 7-9 PM for new standards only, used gigs for repertoire maintenance."
+  },
+  {
+    "name": "Keiko",
+    "bio": "27-year-old piano teacher rebuilding own repertoire after 5-year teaching-only hiatus.",
+    "interests": [
+      "music-practice",
+      "piano",
+      "teaching",
+      "performance"
+    ],
+    "goal": "learn 10 advanced pieces and perform studio recital",
+    "tracking": "days",
+    "recovery_story": "Teaching ate all piano time. Scheduled 'student zero' — 7-8 AM daily practice before first lesson, treated as non-cancelable."
+  },
+  {
+    "name": "Lars",
+    "bio": "36-year-old orchestral cellist maintaining technique during paternity leave with infant twins.",
+    "interests": [
+      "music-practice",
+      "strings",
+      "performance",
+      "parenting"
+    ],
+    "goal": "keep orchestral excerpts fresh in short, comfortable sessions",
+    "tracking": "days",
+    "recovery_story": "He crammed long sessions to make up lost time and his arm got sore. He now plays 30 minutes of fundamentals during the twins' afternoon nap and stops when it ends."
+  },
+  {
+    "name": "Mina",
+    "bio": "22-year-old singer-songwriter accompanying herself on guitar, writing and recording debut EP.",
+    "interests": [
+      "music-practice",
+      "guitar",
+      "singing",
+      "performance",
+      "writing"
+    ],
+    "goal": "write, arrange, and record 6-song EP for fall release",
+    "tracking": "days",
+    "recovery_story": "Perfectionism stalled recording for months. Committed to 'demo Friday' — one rough take per song weekly, zero retakes, sent to producer for feedback."
+  },
+  {
+    "name": "Niko",
+    "bio": "39-year-old classical guitarist preparing for Grade 8 exam while managing restaurant kitchen.",
+    "interests": [
+      "music-practice",
+      "guitar",
+      "performance",
+      "exam-prep",
+      "shift-work"
+    ],
+    "goal": "pass ABRSM Grade 8 guitar with distinction",
+    "tracking": "days",
+    "recovery_story": "Double shifts erased practice for weeks. Negotiated 30-min break at 3 PM for scales/arpeggios, recorded lessons for commute review."
+  },
+  {
+    "name": "Tomas",
+    "bio": "41-year-old classical pianist maintaining repertoire while trying to protect his sleep before performances.",
+    "interests": [
+      "music-practice",
+      "piano",
+      "performance",
+      "sleep",
+      "health"
+    ],
+    "goal": "prepare a full recital program without late-night practice",
+    "tracking": "days",
+    "recovery_story": "Late-night practice kept cutting into his sleep. He now stops at 9 PM and works on the hardest passages at 8 AM."
+  }
+]
