@@ -165,9 +165,12 @@ def build_tools(goal_id: UUID) -> list[BaseTool]:
 def get_model() -> BaseChatModel:
     return ChatOpenAI(
         model=os.environ.get("MODEL") or "gpt-4o-mini",
-        timeout=30,
+        timeout=45,
         max_retries=1,
-        max_tokens=800,
+        # GPT-6 needs the Responses API for the tool loop; the cap includes reasoning tokens.
+        use_responses_api=True,
+        reasoning_effort="low",
+        max_tokens=4000,
     )
 
 
