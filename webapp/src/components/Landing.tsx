@@ -34,7 +34,7 @@ export function Landing({ busy, error, onTry }: Props) {
       <header className="sticky top-0 z-20 border-b border-stone-200/80 bg-bg/90 backdrop-blur-sm">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
           <a href="#top" className="flex items-center rounded-lg">
-            <img src="/logo.svg" alt="Fix my week" className="h-8 w-auto" />
+            <img src="/logo.svg" alt="ReBound" className="h-8 w-auto" />
           </a>
 
           <nav aria-label="Primary" className="flex items-center gap-4 sm:gap-6">
@@ -67,10 +67,10 @@ export function Landing({ busy, error, onTry }: Props) {
 
               <div className="space-y-4">
                 <h1 className="text-[2.4rem] leading-[1.04] font-extrabold tracking-tight text-balance text-ink sm:text-5xl lg:text-[3.5rem]">
-                  Fell behind on your goal?
+                  Fell behind? Rebound.
                 </h1>
                 <p className="max-w-xl text-lg leading-relaxed text-stone-600 sm:text-xl">
-                  This agent rebuilds your week, and you just tap approve.
+                  This agent rebuilds your week. You just tap approve, and you&apos;re bound to finish.
                 </p>
               </div>
 
@@ -243,7 +243,7 @@ export function Landing({ busy, error, onTry }: Props) {
 
       <footer className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-3 px-4 py-8 text-sm text-stone-600 sm:flex-row sm:items-center sm:px-8">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="font-bold text-ink">Fix my week</span>
+          <span className="font-bold text-ink">ReBound</span>
           <span>Nothing changes without your approval. No sign-up required.</span>
         </div>
         <button

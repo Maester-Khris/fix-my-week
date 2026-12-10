@@ -296,7 +296,7 @@ export function Dashboard({
     <div className="flex min-h-dvh flex-col overflow-x-hidden bg-bg text-ink lg:h-dvh lg:flex-row lg:overflow-hidden">
       <header className="shrink-0 border-b border-stone-200 bg-white/95 backdrop-blur-sm lg:hidden">
         <div className="flex h-13 items-center justify-between gap-2 px-3.5 sm:px-6">
-          <img src="/logo.svg" alt="Fix my week" className="h-7 w-auto shrink-0" />
+          <img src="/logo.svg" alt="ReBound" className="h-7 w-auto shrink-0" />
 
           <div className="flex shrink-0 items-center gap-2">
             {activeTab === "dashboard" && (
@@ -336,7 +336,7 @@ export function Dashboard({
       >
         <div className="flex flex-col gap-5 p-4">
           <div className="px-1 pt-1">
-            <img src="/logo.svg" alt="Fix my week" className="h-8 w-auto" />
+            <img src="/logo.svg" alt="ReBound" className="h-8 w-auto" />
           </div>
           <Nav activeTab={activeTab} onChange={setActiveTab} variant="sidebar" />
         </div>
