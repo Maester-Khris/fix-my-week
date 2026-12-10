@@ -46,7 +46,7 @@ export function ProfilePage({ profile, peers, onChangeProfile, onRefreshPeers }:
         </p>
       </div>
 
-      <section aria-labelledby="profile-form-heading" className="space-y-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+      <section aria-labelledby="profile-form-heading" className="space-y-4 rounded-xl border border-stone-200 bg-white p-5 shadow-xs">
         <h2 id="profile-form-heading" className="text-sm font-bold text-ink">
           About you
         </h2>
@@ -62,7 +62,7 @@ export function ProfilePage({ profile, peers, onChangeProfile, onRefreshPeers }:
               value={profile.name}
               onChange={(e) => onChangeProfile({ ...profile, name: e.target.value })}
               placeholder="Your name"
-              className="mt-1 w-full rounded-xl border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
+              className="mt-1 w-full rounded-lg border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
             />
           </div>
 
@@ -78,13 +78,13 @@ export function ProfilePage({ profile, peers, onChangeProfile, onRefreshPeers }:
                 onChange={(e) => setInterestInput(e.target.value)}
                 onKeyDown={handleInterestKeyDown}
                 placeholder="e.g. trail running, kettlebells, yoga"
-                className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
+                className="min-w-0 flex-1 rounded-lg border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
               />
               <button
                 type="button"
                 onClick={() => addInterest(interestInput)}
                 disabled={!interestInput.trim()}
-                className="shrink-0 rounded-xl bg-primary px-3 py-2 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-40"
+                className="shrink-0 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-40"
               >
                 Add
               </button>
@@ -102,7 +102,7 @@ export function ProfilePage({ profile, peers, onChangeProfile, onRefreshPeers }:
             value={profile.bio}
             onChange={(e) => onChangeProfile({ ...profile, bio: e.target.value })}
             placeholder="Share your schedule or what keeps you moving..."
-            className="mt-1 w-full rounded-xl border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
+            className="mt-1 w-full rounded-lg border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
           />
         </div>
 

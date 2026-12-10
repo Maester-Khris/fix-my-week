@@ -21,7 +21,7 @@ export function StepsTracker({ goalId, steps, onAddStep, onToggleStep, onRemoveS
   }
 
   return (
-    <div className="space-y-3 rounded-2xl border border-stone-200 bg-white p-4 shadow-xs">
+    <div className="space-y-3 rounded-xl border border-stone-200 bg-white p-4 shadow-xs">
       <form onSubmit={handleSubmit} className="flex items-center gap-2">
         <label htmlFor={`new-step-${goalId}`} className="sr-only">
           Add milestone step
@@ -32,12 +32,12 @@ export function StepsTracker({ goalId, steps, onAddStep, onToggleStep, onRemoveS
           value={stepTitle}
           onChange={(e) => setStepTitle(e.target.value)}
           placeholder="Add a step or milestone..."
-          className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
+          className="min-w-0 flex-1 rounded-lg border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
         />
         <button
           type="submit"
           disabled={!stepTitle.trim()}
-          className="shrink-0 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:opacity-40"
+          className="shrink-0 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:opacity-40"
         >
           Add step
         </button>

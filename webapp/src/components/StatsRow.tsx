@@ -14,15 +14,15 @@ export function StatsRow({ stats, selectedGoalId, onSelectGoal }: Props) {
   return (
     <section
       aria-labelledby="stats-heading"
-      className="grid gap-3 sm:grid-cols-2 xl:grid-cols-[minmax(0,1.15fr)_auto_auto_minmax(0,1.35fr)]"
+      className="grid grid-cols-2 gap-3 xl:grid-cols-[minmax(0,1.15fr)_auto_auto_minmax(0,1.35fr)]"
     >
       <h2 id="stats-heading" className="sr-only">
         Activity statistics
       </h2>
 
-      <div className="rounded-2xl border border-stone-200 bg-white p-3 shadow-xs">
+      <div className="col-span-2 max-sm:hidden rounded-xl border border-stone-200 bg-white p-3 shadow-xs xl:col-span-1">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-bold tracking-wider text-stone-500 uppercase">7-day activity</span>
+          <span className="text-[13px] font-semibold text-ink">7-day activity</span>
           <span className="text-[11px] text-stone-500">Completed logs</span>
         </div>
         <div className="mt-2 flex h-14 items-end justify-between gap-1.5" role="img" aria-label="7-day activity bar chart">
@@ -49,24 +49,24 @@ export function StatsRow({ stats, selectedGoalId, onSelectGoal }: Props) {
         </div>
       </div>
 
-      <div className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-3 shadow-xs sm:min-w-[110px]">
-        <span className="text-[11px] font-bold tracking-wider text-stone-500 uppercase">Current streak</span>
+      <div className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-3 shadow-xs sm:min-w-[110px]">
+        <span className="text-[13px] font-semibold text-ink">Current streak</span>
         <div className="mt-1">
-          <span className="text-2xl font-extrabold text-ink">{stats.streak}</span>
+          <span className="text-2xl font-semibold text-ink tabular">{stats.streak}</span>
           <span className="ml-1 text-xs font-medium text-stone-600">{stats.streak === 1 ? "day" : "days"}</span>
         </div>
       </div>
 
-      <div className="flex flex-col justify-between rounded-2xl border border-stone-200 bg-white p-3 shadow-xs sm:min-w-[120px]">
-        <span className="text-[11px] font-bold tracking-wider text-stone-500 uppercase">Completion rate</span>
+      <div className="flex flex-col justify-between rounded-xl border border-stone-200 bg-white p-3 shadow-xs sm:min-w-[120px]">
+        <span className="text-[13px] font-semibold text-ink">Completion rate</span>
         <div className="mt-1">
-          <span className="text-2xl font-extrabold text-done">{stats.completionRate}%</span>
+          <span className="text-2xl font-semibold text-ink tabular">{stats.completionRate}%</span>
           <span className="ml-1 text-xs font-medium text-stone-600">avg</span>
         </div>
       </div>
 
-      <div className="rounded-2xl border border-stone-200 bg-white p-3 shadow-xs sm:col-span-2 xl:col-span-1">
-        <span className="text-[11px] font-bold tracking-wider text-stone-500 uppercase">Goal comparison</span>
+      <div className="col-span-2 max-sm:hidden rounded-xl border border-stone-200 bg-white p-3 shadow-xs xl:col-span-1">
+        <span className="text-[13px] font-semibold text-ink">Goal comparison</span>
         <ul className="mt-1.5 space-y-1.5">
           {stats.comparisons.map((goal) => {
             const active = goal.id === selectedGoalId;

@@ -1,17 +1,33 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #fafaf7;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #fafaf9;
   --color-ink: #1c1917;
   --color-primary: #0f766e;
   --color-done: #15803d;
   --color-missed: #b45309;
   --color-agent-bg: #eef2ff;
   --color-agent: #4338ca;
+  --shadow-xs: 0 1px 2px rgb(28 25 23 / 0.04);
+  --shadow-card: 0 1px 2px rgb(28 25 23 / 0.04), 0 8px 24px -12px rgb(28 25 23 / 0.10);
+  --shadow-float: 0 2px 4px rgb(28 25 23 / 0.04), 0 24px 56px -20px rgb(28 25 23 / 0.22);
 }
 
 body {
   @apply bg-bg text-ink antialiased;
+  font-feature-settings: "cv11", "ss01";
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+dd,
+.tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 button:not(:disabled) {
@@ -19,7 +35,7 @@ button:not(:disabled) {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-agent);
+  outline: 2px solid var(--color-agent);
   outline-offset: 2px;
 }
 
@@ -59,12 +75,32 @@ dialog.sheet::backdrop {
   animation: preview-nudge 3.2s ease-in-out infinite;
 }
 
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.msg-in {
+  animation: rise-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.proposal-in {
+  animation: rise-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   dialog.sheet[open] {
     animation: none;
   }
 
   .preview-moved {
+    animation: none;
+  }
+
+  .msg-in,
+  .proposal-in {
     animation: none;
   }
 }

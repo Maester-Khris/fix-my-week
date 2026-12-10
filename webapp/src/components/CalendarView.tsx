@@ -191,7 +191,7 @@ export function CalendarView({ events, proposedSlots = [], movedIds, disabled, o
   };
 
   return (
-    <div className="space-y-3 rounded-2xl border border-stone-200 bg-white p-3 shadow-xs sm:p-4">
+    <div className="space-y-3 rounded-xl border border-stone-200 bg-white p-3 shadow-xs sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <button
@@ -354,7 +354,7 @@ export function CalendarView({ events, proposedSlots = [], movedIds, disabled, o
             return (
               <div
                 key={key}
-                className={`min-w-0 rounded-xl border p-2 sm:flex sm:min-h-[118px] sm:flex-col sm:p-1.5 ${
+                className={`min-w-0 rounded-xl border p-2 sm:flex sm:min-h-[148px] sm:flex-col sm:p-1.5 ${
                   isTodayCell ? "border-primary/60 bg-teal-50/35" : "border-stone-200 bg-bg/50"
                 }`}
               >
@@ -401,7 +401,7 @@ export function CalendarView({ events, proposedSlots = [], movedIds, disabled, o
                       >
                         <div className="min-w-0 flex-1">
                           <p
-                            className={`text-xs leading-tight font-semibold break-words sm:text-[11px] ${
+                            className={`text-xs leading-tight font-semibold sm:text-xs sm:line-clamp-3 ${
                               done ? "text-stone-600 line-through" : "text-ink"
                             }`}
                           >
@@ -436,9 +436,9 @@ export function CalendarView({ events, proposedSlots = [], movedIds, disabled, o
                   {dayProposed.map((slot) => (
                     <div
                       key={`prop-${slot.eventId}`}
-                      className="rounded-lg border-2 border-dashed border-agent bg-agent-bg/80 p-1.5 text-agent"
+                      className="proposal-in rounded-lg border border-dashed border-agent bg-agent-bg/80 p-1.5 text-agent"
                     >
-                      <p className="text-xs leading-tight font-semibold text-ink break-words sm:text-[11px]">
+                      <p className="text-xs leading-tight font-semibold text-ink sm:text-xs sm:line-clamp-3">
                         {slot.title}
                       </p>
                       <p className="mt-0.5 text-[10px] font-semibold text-agent">

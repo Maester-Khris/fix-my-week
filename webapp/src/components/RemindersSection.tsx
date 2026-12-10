@@ -60,11 +60,11 @@ export function RemindersSection({
   return (
     <section
       aria-labelledby={`reminders-heading-${goalId}`}
-      className="space-y-2.5 rounded-2xl border border-stone-200 bg-white p-3.5 shadow-xs"
+      className="space-y-2.5 rounded-xl border border-stone-200 bg-white p-3.5 shadow-xs"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0">
-          <h3 id={`reminders-heading-${goalId}`} className="text-xs font-bold tracking-wider text-stone-500 uppercase">
+          <h3 id={`reminders-heading-${goalId}`} className="text-[13px] font-semibold text-ink">
             Reminders · {goalTitle}
           </h3>
           <p className="mt-0.5 text-[11px] text-stone-500">
@@ -75,7 +75,7 @@ export function RemindersSection({
           type="button"
           onClick={() => setShowForm((open) => !open)}
           aria-expanded={showForm}
-          className="shrink-0 rounded-xl border border-stone-300 bg-bg px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-primary hover:text-primary"
+          className="shrink-0 rounded-lg border border-stone-300 bg-bg px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-primary hover:text-primary"
         >
           {showForm ? "Close" : "+ Add reminder"}
         </button>
@@ -94,7 +94,7 @@ export function RemindersSection({
                 required
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm text-ink"
+                className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm text-ink"
               />
             </div>
             <div>
@@ -105,7 +105,7 @@ export function RemindersSection({
                 id={`reminder-channel-${goalId}`}
                 value={channel}
                 onChange={(e) => setChannel(e.target.value as ReminderChannel)}
-                className="mt-1 w-full rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-sm text-ink"
+                className="mt-1 w-full rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-sm text-ink"
               >
                 {CHANNELS.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -161,14 +161,14 @@ export function RemindersSection({
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700"
+              className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={days.length === 0}
-              className="rounded-xl bg-primary px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-40"
+              className="rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-teal-800 disabled:opacity-40"
             >
               Save reminder
             </button>

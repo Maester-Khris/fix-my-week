@@ -53,7 +53,7 @@ export function DayList({ events, movedIds, disabled, onToggle }: Props) {
               if (el) rows.current.set(e.id, el);
               else rows.current.delete(e.id);
             }}
-            className={`relative flex scroll-mt-28 items-center gap-3 rounded-2xl border-2 p-3 shadow-sm ${
+            className={`relative flex scroll-mt-28 items-center gap-3 rounded-xl border-2 p-3 shadow-sm ${
               moved ? "border-agent bg-agent-bg" : missed ? "border-missed bg-amber-50" : "border-stone-200 bg-white"
             }`}
           >
