@@ -38,7 +38,7 @@ export function RepsTracker({ goal, onAddReps, onUndoReps }: Props) {
   }
 
   return (
-    <div className="space-y-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-xs">
+    <div className="space-y-4 rounded-xl border border-stone-200 bg-white p-4 shadow-xs">
       <div className="flex flex-wrap items-center gap-4">
         <div
           role="img"
@@ -65,7 +65,7 @@ export function RepsTracker({ goal, onAddReps, onUndoReps }: Props) {
 
         <div className="min-w-0 flex-1">
           <p className="text-xs font-bold tracking-wider text-stone-500 uppercase">Today&apos;s total</p>
-          <p className="mt-0.5 text-2xl font-extrabold text-ink">
+          <p className="mt-0.5 text-2xl font-semibold text-ink tabular">
             {todayTotal} <span className="text-sm font-semibold text-stone-500">/ {target} {goal.unit}</span>
           </p>
           <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
@@ -74,7 +74,7 @@ export function RepsTracker({ goal, onAddReps, onUndoReps }: Props) {
                 key={amt}
                 type="button"
                 onClick={() => onAddReps(amt)}
-                className="rounded-xl border border-primary/30 bg-teal-50/60 px-3 py-1.5 text-xs font-bold text-primary transition hover:bg-primary hover:text-white"
+                className="rounded-lg border border-primary/30 bg-teal-50/60 px-3 py-1.5 text-xs font-bold text-primary transition hover:bg-primary hover:text-white"
               >
                 +{amt}
               </button>
@@ -83,7 +83,7 @@ export function RepsTracker({ goal, onAddReps, onUndoReps }: Props) {
               type="button"
               onClick={onUndoReps}
               disabled={todayEntries.length === 0}
-              className="rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-50 disabled:opacity-40"
+              className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700 transition hover:bg-stone-50 disabled:opacity-40"
             >
               Undo
             </button>
@@ -103,12 +103,12 @@ export function RepsTracker({ goal, onAddReps, onUndoReps }: Props) {
           value={customInput}
           onChange={(e) => setCustomInput(e.target.value)}
           placeholder={`Custom ${goal.unit}...`}
-          className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
+          className="min-w-0 flex-1 rounded-lg border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
         />
         <button
           type="submit"
           disabled={!customInput || Number.parseInt(customInput, 10) <= 0}
-          className="shrink-0 rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:opacity-40"
+          className="shrink-0 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:opacity-40"
         >
           Add
         </button>

@@ -40,7 +40,7 @@ export function IntegrationsPage({ integrations, onSavePhone }: Props) {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <article className="flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+        <article className="flex flex-col justify-between gap-4 rounded-xl border border-stone-200 bg-white p-5 shadow-xs">
           <div>
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-bold text-ink">Google Calendar</h2>
@@ -55,13 +55,13 @@ export function IntegrationsPage({ integrations, onSavePhone }: Props) {
           <button
             type="button"
             disabled
-            className="w-fit rounded-xl border border-stone-300 bg-stone-100 px-4 py-2 text-xs font-semibold text-stone-500"
+            className="w-fit rounded-lg border border-stone-300 bg-stone-100 px-4 py-2 text-xs font-semibold text-stone-500"
           >
             Coming soon
           </button>
         </article>
 
-        <article className="flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+        <article className="flex flex-col justify-between gap-4 rounded-xl border border-stone-200 bg-white p-5 shadow-xs">
           <div>
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-bold text-ink">SMS</h2>
@@ -88,11 +88,11 @@ export function IntegrationsPage({ integrations, onSavePhone }: Props) {
                     if (validationError) setValidationError(null);
                   }}
                   placeholder="+14155552671"
-                  className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
+                  className="min-w-0 flex-1 rounded-lg border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
                 />
                 <button
                   type="submit"
-                  className="shrink-0 rounded-xl bg-primary px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-800"
+                  className="shrink-0 rounded-lg bg-primary px-3.5 py-2 text-xs font-semibold text-white hover:bg-teal-800"
                 >
                   Save locally
                 </button>
@@ -115,13 +115,13 @@ export function IntegrationsPage({ integrations, onSavePhone }: Props) {
           <button
             type="button"
             disabled
-            className="w-fit rounded-xl border border-stone-300 bg-stone-100 px-4 py-2 text-xs font-semibold text-stone-500"
+            className="w-fit rounded-lg border border-stone-300 bg-stone-100 px-4 py-2 text-xs font-semibold text-stone-500"
           >
             Coming soon
           </button>
         </article>
 
-        <article className="flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+        <article className="flex flex-col justify-between gap-4 rounded-xl border border-stone-200 bg-white p-5 shadow-xs">
           <div>
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-bold text-ink">Email</h2>
@@ -136,13 +136,13 @@ export function IntegrationsPage({ integrations, onSavePhone }: Props) {
           <button
             type="button"
             disabled
-            className="w-fit rounded-xl border border-stone-300 bg-stone-100 px-4 py-2 text-xs font-semibold text-stone-500"
+            className="w-fit rounded-lg border border-stone-300 bg-stone-100 px-4 py-2 text-xs font-semibold text-stone-500"
           >
             Coming soon
           </button>
         </article>
 
-        <article className="flex flex-col justify-between gap-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-xs">
+        <article className="flex flex-col justify-between gap-4 rounded-xl border border-stone-200 bg-white p-5 shadow-xs">
           <div>
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-bold text-ink">Push notifications</h2>
@@ -157,7 +157,7 @@ export function IntegrationsPage({ integrations, onSavePhone }: Props) {
           <button
             type="button"
             disabled
-            className="w-fit rounded-xl border border-stone-300 bg-stone-100 px-4 py-2 text-xs font-semibold text-stone-500"
+            className="w-fit rounded-lg border border-stone-300 bg-stone-100 px-4 py-2 text-xs font-semibold text-stone-500"
           >
             Coming soon
           </button>

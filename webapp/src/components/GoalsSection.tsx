@@ -61,21 +61,21 @@ export function GoalsSection({ goals, selectedGoalId, onSelectGoal, onCreateGoal
   return (
     <section aria-labelledby="goals-heading" className="space-y-2.5">
       <div className="flex items-center justify-between gap-2">
-        <h2 id="goals-heading" className="text-xs font-bold tracking-wider text-stone-500 uppercase">
+        <h2 id="goals-heading" className="text-[13px] font-semibold text-ink">
           Goals ({goals.length})
         </h2>
         <button
           type="button"
           onClick={() => setShowAddGoal((open) => !open)}
           aria-expanded={showAddGoal}
-          className="rounded-xl border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-primary hover:text-primary"
+          className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-semibold text-ink transition hover:border-primary hover:text-primary"
         >
           {showAddGoal ? "Close" : "+ Add goal"}
         </button>
       </div>
 
       {showAddGoal && (
-        <form onSubmit={handleSubmit} className="space-y-3 rounded-2xl border border-primary/35 bg-white p-3.5 shadow-xs">
+        <form onSubmit={handleSubmit} className="space-y-3 rounded-xl border border-primary/35 bg-white p-3.5 shadow-xs">
           <p className="text-sm font-bold text-ink">Add a goal</p>
           <div className="grid gap-2.5 sm:grid-cols-2">
             <div>
@@ -89,7 +89,7 @@ export function GoalsSection({ goals, selectedGoalId, onSelectGoal, onCreateGoal
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Ship portfolio site"
-                className="mt-1 w-full rounded-xl border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
+                className="mt-1 w-full rounded-lg border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
               />
             </div>
             <div>
@@ -102,7 +102,7 @@ export function GoalsSection({ goals, selectedGoalId, onSelectGoal, onCreateGoal
                 required
                 value={targetDate}
                 onChange={(e) => setTargetDate(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-stone-300 bg-bg px-3 py-2 text-sm text-ink"
+                className="mt-1 w-full rounded-lg border border-stone-300 bg-bg px-3 py-2 text-sm text-ink"
               />
             </div>
           </div>
@@ -118,7 +118,7 @@ export function GoalsSection({ goals, selectedGoalId, onSelectGoal, onCreateGoal
                     type="button"
                     onClick={() => setTrackingType(opt.id)}
                     aria-pressed={active}
-                    className={`rounded-xl border px-2.5 py-2 text-left transition ${
+                    className={`rounded-lg border px-2.5 py-2 text-left transition ${
                       active
                         ? "border-primary bg-teal-50/70 text-primary"
                         : "border-stone-200 bg-bg/60 text-stone-700 hover:border-stone-300"
@@ -145,7 +145,7 @@ export function GoalsSection({ goals, selectedGoalId, onSelectGoal, onCreateGoal
                   required
                   value={dailyTarget}
                   onChange={(e) => setDailyTarget(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-stone-300 bg-bg px-3 py-2 text-sm text-ink"
+                  className="mt-1 w-full rounded-lg border border-stone-300 bg-bg px-3 py-2 text-sm text-ink"
                 />
               </div>
               <div>
@@ -159,7 +159,7 @@ export function GoalsSection({ goals, selectedGoalId, onSelectGoal, onCreateGoal
                   value={unit}
                   onChange={(e) => setUnit(e.target.value)}
                   placeholder="e.g. push-ups, pages"
-                  className="mt-1 w-full rounded-xl border border-stone-300 bg-bg px-3 py-2 text-sm text-ink"
+                  className="mt-1 w-full rounded-lg border border-stone-300 bg-bg px-3 py-2 text-sm text-ink"
                 />
               </div>
             </div>
@@ -169,13 +169,13 @@ export function GoalsSection({ goals, selectedGoalId, onSelectGoal, onCreateGoal
             <button
               type="button"
               onClick={() => setShowAddGoal(false)}
-              className="rounded-xl border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-700"
+              className="rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-700"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-xl bg-primary px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-teal-800"
+              className="rounded-lg bg-primary px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-teal-800"
             >
               Save goal
             </button>
@@ -193,7 +193,7 @@ export function GoalsSection({ goals, selectedGoalId, onSelectGoal, onCreateGoal
               type="button"
               onClick={() => onSelectGoal(item.goal.id)}
               aria-pressed={selected}
-              className={`flex min-w-0 flex-col gap-1.5 rounded-2xl border-2 p-3 text-left transition ${
+              className={`flex min-w-0 flex-col gap-1.5 rounded-xl border-2 p-3 text-left transition ${
                 selected
                   ? "border-primary bg-teal-50/40 shadow-xs"
                   : "border-stone-200 bg-white hover:border-stone-300"

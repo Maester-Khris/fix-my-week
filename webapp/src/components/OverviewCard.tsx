@@ -22,42 +22,39 @@ export function OverviewCard({ entry, reminders }: Props) {
   const metricBoxes =
     entry.trackingType === "reps"
       ? [
-          { label: "Today", value: `${stats.done}`, tone: "border-emerald-200/80 bg-emerald-50/50 text-done" },
-          { label: "Target", value: `${stats.total}`, tone: "border-stone-200 bg-bg/60 text-primary" },
+          { label: "Today", value: `${stats.done}`, tone: "text-done" },
+          { label: "Target", value: `${stats.total}`, tone: "text-primary" },
           {
             label: "Left",
             value: `${Math.max(0, stats.total - stats.done)}`,
-            tone: "border-stone-200 bg-bg/60 text-stone-700",
+            tone: "text-stone-700",
           },
         ]
       : entry.trackingType === "steps"
         ? [
-            { label: "Done", value: `${stats.done}`, tone: "border-emerald-200/80 bg-emerald-50/50 text-done" },
-            { label: "Left", value: `${stats.upcoming}`, tone: "border-stone-200 bg-bg/60 text-primary" },
-            { label: "Total", value: `${stats.total}`, tone: "border-stone-200 bg-bg/60 text-stone-700" },
+            { label: "Done", value: `${stats.done}`, tone: "text-done" },
+            { label: "Left", value: `${stats.upcoming}`, tone: "text-primary" },
+            { label: "Total", value: `${stats.total}`, tone: "text-stone-700" },
           ]
         : [
-            { label: "Done", value: `${stats.done}`, tone: "border-emerald-200/80 bg-emerald-50/50 text-done" },
+            { label: "Done", value: `${stats.done}`, tone: "text-done" },
             {
               label: "Missed",
               value: `${stats.missed}`,
-              tone:
-                stats.missed > 0
-                  ? "border-amber-300 bg-amber-50/80 text-missed"
-                  : "border-stone-200 bg-bg/60 text-stone-700",
+              tone: stats.missed > 0 ? "text-missed" : "text-stone-700",
             },
-            { label: "Upcoming", value: `${stats.upcoming}`, tone: "border-stone-200 bg-bg/60 text-primary" },
+            { label: "Upcoming", value: `${stats.upcoming}`, tone: "text-primary" },
           ];
 
   return (
     <section
       aria-labelledby="overview-heading"
-      className="rounded-2xl border border-stone-200 bg-white p-3.5 shadow-xs sm:p-4"
+      className="rounded-xl border border-stone-200 bg-white p-3.5 shadow-xs sm:p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="w-full min-w-0 sm:w-auto sm:flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold tracking-wider text-stone-500 uppercase">Overview</span>
+            <span className="text-[13px] font-semibold text-ink">Overview</span>
             <span className="rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-semibold text-stone-600">
               {TYPE_LABEL[entry.trackingType]}
             </span>
@@ -71,11 +68,11 @@ export function OverviewCard({ entry, reminders }: Props) {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <dl className="grid grid-cols-3 gap-1.5">
+          <dl className="grid grid-cols-3">
             {metricBoxes.map((box) => (
-              <div key={box.label} className={`rounded-xl border px-2.5 py-1.5 text-center ${box.tone}`}>
+              <div key={box.label} className={`border-l border-stone-200 px-3 text-center first:border-l-0 ${box.tone}`}>
                 <dt className="text-[10px] font-medium text-stone-600">{box.label}</dt>
-                <dd className="text-sm leading-tight font-bold">{box.value}</dd>
+                <dd className="text-lg leading-tight font-semibold">{box.value}</dd>
               </div>
             ))}
           </dl>
@@ -113,7 +110,7 @@ export function OverviewCard({ entry, reminders }: Props) {
       />
 
       {entry.trackingType === "sessions" && stats.missed > 0 && (
-        <p className="mt-2.5 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-missed">
+        <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-[13px] text-amber-800">
           <strong className="font-bold">
             {stats.missed} {stats.missed === 1 ? "session" : "sessions"} behind.
           </strong>{" "}

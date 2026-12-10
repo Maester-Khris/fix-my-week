@@ -53,13 +53,13 @@ export function Nav({ activeTab, onChange, variant = "sidebar" }: Props) {
             type="button"
             onClick={() => onChange(item.id)}
             aria-current={active ? "page" : undefined}
-            className={`flex items-center rounded-xl font-semibold transition ${
+            className={`flex items-center rounded-lg font-medium transition ${
               isSidebar
                 ? "w-full gap-2.5 px-3 py-2 text-left text-sm"
                 : "justify-center gap-1.5 px-2 py-1.5 text-xs sm:px-3"
             } ${
               active
-                ? "bg-primary text-white shadow-xs"
+                ? "bg-stone-100 text-ink"
                 : "text-stone-600 hover:bg-stone-100 hover:text-ink"
             }`}
           >

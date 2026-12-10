@@ -93,8 +93,8 @@ export function AgentChat({
         aria-relevant="additions text"
         className="min-h-0 flex-1 space-y-3 overflow-y-auto bg-bg/55 px-3.5 py-3.5 sm:px-4"
       >
-        <div className="flex justify-start">
-          <p className="inline-flex max-w-[92%] items-center gap-2 rounded-2xl rounded-bl-sm border border-indigo-200/70 bg-agent-bg px-3.5 py-2.5 text-sm leading-relaxed text-agent">
+        <div className="msg-in flex justify-start">
+          <p className="inline-flex max-w-[92%] items-center gap-2 rounded-2xl rounded-bl-sm border border-stone-200 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-ink shadow-xs">
             <span>
               I&apos;m watching &ldquo;{selectedGoalTitle}&rdquo;. Run an agent check-in anytime — nothing changes until
               you approve.
@@ -105,7 +105,7 @@ export function AgentChat({
         {messages.map((m) => {
           if (m.kind === "user") {
             return (
-              <div key={m.id} className="flex justify-end">
+              <div key={m.id} className="msg-in flex justify-end">
                 <p className="max-w-[85%] rounded-2xl rounded-br-sm bg-ink px-3.5 py-2.5 text-sm leading-relaxed text-white">
                   {m.text}
                 </p>
@@ -118,7 +118,7 @@ export function AgentChat({
               <p
                 key={m.id}
                 role="alert"
-                className="rounded-2xl border border-missed bg-amber-50 px-3.5 py-2.5 text-sm font-medium text-missed"
+                className="msg-in rounded-xl border border-missed bg-amber-50 px-3.5 py-2.5 text-sm font-medium text-missed"
               >
                 {m.text}
               </p>
@@ -139,9 +139,9 @@ export function AgentChat({
 
           if (m.kind === "agent") {
             return (
-              <div key={m.id} className="flex justify-start">
+              <div key={m.id} className="msg-in flex justify-start">
                 <p
-                  className={`inline-flex max-w-[90%] items-center gap-2 rounded-2xl rounded-bl-sm border border-indigo-200/70 bg-agent-bg px-3.5 py-2.5 text-sm leading-relaxed text-agent ${
+                  className={`inline-flex max-w-[90%] items-center gap-2 rounded-2xl rounded-bl-sm border border-stone-200 bg-white px-3.5 py-2.5 text-sm leading-relaxed text-ink shadow-xs ${
                     m.thinking ? "font-medium" : ""
                   }`}
                 >
@@ -163,7 +163,7 @@ export function AgentChat({
             <article
               key={m.id}
               aria-label="Schedule rebuild proposal"
-              className="rounded-2xl border-2 border-agent/30 bg-white p-4 shadow-xs"
+              className="msg-in rounded-xl border-2 border-agent/30 bg-white p-4 shadow-xs"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3 className="text-xs font-bold tracking-wider text-agent uppercase">Proposed rebuild</h3>
@@ -221,7 +221,7 @@ export function AgentChat({
                       type="button"
                       onClick={() => onDecide("reject")}
                       disabled={busy !== null}
-                      className="flex-1 rounded-xl border-2 border-stone-300 bg-white py-2.5 text-sm font-semibold text-ink transition hover:bg-stone-50 disabled:opacity-60"
+                      className="flex-1 rounded-lg border-2 border-stone-300 bg-white py-2.5 text-sm font-semibold text-ink transition hover:bg-stone-50 disabled:opacity-60"
                     >
                       Reject
                     </button>
@@ -230,7 +230,7 @@ export function AgentChat({
                       onClick={() => onDecide("approve")}
                       disabled={busy !== null}
                       aria-label={busy === "decide" ? "Approve new week (saving)" : "Approve new week"}
-                      className="flex-[1.5] rounded-xl bg-primary py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:opacity-60"
+                      className="flex-[1.5] rounded-lg bg-primary py-2.5 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:opacity-60"
                     >
                       {busy === "decide" ? "Approve new week..." : "Approve new week"}
                     </button>
@@ -242,11 +242,11 @@ export function AgentChat({
         })}
 
         {isWorking && (
-          <div className="flex justify-start">
+          <div className="msg-in flex justify-start">
             <div
               role="status"
               aria-label="ReBound Agent is typing"
-              className="inline-flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-indigo-200/70 bg-agent-bg px-3.5 py-2.5 text-agent"
+              className="inline-flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-stone-200 bg-white px-3.5 py-2.5 text-ink shadow-xs"
             >
               <span className="sr-only">ReBound Agent is working...</span>
               <span
@@ -276,29 +276,31 @@ export function AgentChat({
               key={prompt}
               type="button"
               onClick={() => onSendMessage(prompt)}
-              className="rounded-full border border-indigo-200 bg-agent-bg/60 px-2.5 py-1 text-[11px] font-semibold text-agent transition hover:border-agent hover:bg-agent-bg"
+              className="rounded-full border border-stone-200 bg-white px-2.5 py-1 text-xs font-medium text-stone-700 transition hover:border-stone-300 hover:bg-stone-50"
             >
               {prompt}
             </button>
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={restartNeeded ? onRestart : onCheckIn}
-          disabled={busy !== null || starting}
-          className={`w-full rounded-xl py-2.5 text-sm font-semibold text-white shadow-xs transition disabled:opacity-65 ${
-            busy === "checkin" ? "bg-agent motion-safe:animate-pulse" : "bg-primary hover:bg-teal-800"
-          }`}
-        >
-          {busy === "checkin"
-            ? "Thinking..."
-            : starting
-              ? "Setting up your week..."
-              : restartNeeded
-                ? "Start a fresh demo"
-                : "Agent check-in"}
-        </button>
+        {!activeProposalId && (
+          <button
+            type="button"
+            onClick={restartNeeded ? onRestart : onCheckIn}
+            disabled={busy !== null || starting}
+            className={`w-full rounded-lg py-2.5 text-sm font-semibold text-white shadow-xs transition disabled:opacity-65 ${
+              busy === "checkin" ? "bg-agent motion-safe:animate-pulse" : "bg-primary hover:bg-teal-800"
+            }`}
+          >
+            {busy === "checkin"
+              ? "Thinking..."
+              : starting
+                ? "Setting up your week..."
+                : restartNeeded
+                  ? "Start a fresh demo"
+                  : "Agent check-in"}
+          </button>
+        )}
 
         <form onSubmit={handleSubmit} className="mt-2.5 flex items-center gap-2">
           <label htmlFor="agent-chat-input" className="sr-only">
@@ -310,12 +312,12 @@ export function AgentChat({
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             placeholder="Ask about your week..."
-            className="min-w-0 flex-1 rounded-xl border border-stone-300 bg-bg px-3.5 py-2.5 text-sm text-ink placeholder:text-stone-500"
+            className="min-w-0 flex-1 rounded-lg border border-stone-300 bg-bg px-3.5 py-2.5 text-sm text-ink placeholder:text-stone-500"
           />
           <button
             type="submit"
             disabled={!draft.trim()}
-            className="shrink-0 rounded-xl bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-stone-800 disabled:opacity-40"
+            className="shrink-0 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-stone-800 disabled:opacity-40"
           >
             Send
           </button>

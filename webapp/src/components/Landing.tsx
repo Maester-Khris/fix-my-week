@@ -48,7 +48,7 @@ export function Landing({ busy, error, onTry }: Props) {
               type="button"
               onClick={onTry}
               disabled={busy}
-              className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white shadow-xs transition hover:bg-teal-800 active:scale-[0.98] disabled:opacity-60"
+              className="rounded-lg bg-primary px-3.5 py-1.5 text-sm font-semibold text-white shadow-xs transition hover:bg-teal-800 active:scale-[0.98] disabled:opacity-60"
             >
               {busy ? "Setting up..." : "Try it"}
             </button>
@@ -57,19 +57,19 @@ export function Landing({ busy, error, onTry }: Props) {
       </header>
 
       <main id="top" className="flex-1">
-        <section className="mx-auto max-w-6xl px-4 pt-10 pb-16 sm:px-8 lg:pt-16 lg:pb-24">
+        <section className="mx-auto max-w-6xl px-4 pt-14 pb-20 sm:px-8 lg:pt-24 lg:pb-28">
           <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
             <div className="flex flex-col items-start gap-6">
-              <p className="inline-flex items-center gap-2 rounded-full border border-indigo-200/80 bg-agent-bg px-3.5 py-1 text-xs font-semibold tracking-wide text-agent">
+              <p className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-3.5 py-1 text-xs font-medium text-stone-700 shadow-xs">
                 <span aria-hidden="true" className="size-2 rounded-full bg-agent" />
                 Approval-first weekly recovery
               </p>
 
               <div className="space-y-4">
-                <h1 className="text-[2.4rem] leading-[1.04] font-extrabold tracking-tight text-balance text-ink sm:text-5xl lg:text-[3.5rem]">
-                  Fell behind? Rebound.
+                <h1 className="text-[2.75rem] leading-[1.02] font-semibold tracking-[-0.035em] text-balance text-ink sm:text-6xl lg:text-[4rem]">
+                  Fell behind? <span className="block text-primary">Rebound.</span>
                 </h1>
-                <p className="max-w-xl text-lg leading-relaxed text-stone-600 sm:text-xl">
+                <p className="max-w-md text-lg leading-[1.55] text-stone-600 text-pretty">
                   This agent rebuilds your week. You just tap approve, and you&apos;re bound to finish.
                 </p>
               </div>
@@ -79,9 +79,15 @@ export function Landing({ busy, error, onTry }: Props) {
                   type="button"
                   onClick={onTry}
                   disabled={busy}
-                  className="w-full rounded-2xl bg-primary px-9 py-4.5 text-lg font-semibold text-white shadow-lg shadow-teal-900/15 transition hover:bg-teal-800 active:scale-[0.98] disabled:opacity-60 sm:w-auto sm:min-w-[210px]"
+                  className="w-full rounded-xl bg-primary px-7 py-3.5 text-base font-semibold text-white shadow-lg shadow-teal-900/20 transition duration-150 hover:-translate-y-px hover:bg-teal-800 active:translate-y-0 active:scale-[0.98] disabled:opacity-60 sm:w-auto"
                 >
-                  {busy ? "Setting up your week..." : "Try it"}
+                  {busy ? (
+                    "Setting up your week..."
+                  ) : (
+                    <>
+                      Try it <span aria-hidden="true">→</span>
+                    </>
+                  )}
                 </button>
                 <div className="text-center text-sm text-stone-600 sm:text-left">
                   <p className="font-medium text-ink">No sign-up needed</p>
@@ -101,9 +107,13 @@ export function Landing({ busy, error, onTry }: Props) {
 
             <div
               aria-label="Preview of a weekly schedule where a missed session moves to an open day"
-              className="min-w-0"
+              className="relative isolate min-w-0"
             >
-              <div className="rounded-3xl border border-stone-200/90 bg-white p-4 shadow-xl shadow-stone-900/6 sm:p-6">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-8 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(67_56_202/0.12),transparent)] blur-2xl"
+              />
+              <div className="rounded-2xl border border-stone-900/8 bg-white p-4 shadow-float sm:p-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-stone-100 pb-4">
                   <div className="min-w-0">
                     <p className="text-xs font-semibold tracking-wider text-stone-500 uppercase">This week</p>
@@ -115,7 +125,7 @@ export function Landing({ busy, error, onTry }: Props) {
                 </div>
 
                 <ol className="mt-4 space-y-2.5">
-                  <li className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-bg/60 p-3">
+                  <li className="flex items-center gap-3 rounded-lg border border-stone-200 bg-bg/60 p-3">
                     <div className="w-10 shrink-0 text-center">
                       <div className="text-[11px] font-semibold text-stone-500 uppercase">Mon</div>
                       <div className="text-base leading-tight font-bold text-ink">12</div>
@@ -134,7 +144,7 @@ export function Landing({ busy, error, onTry }: Props) {
                     </span>
                   </li>
 
-                  <li className="relative flex items-center gap-3 rounded-2xl border-2 border-dashed border-missed/60 bg-amber-50/70 p-3">
+                  <li className="relative flex items-center gap-3 rounded-lg border border-dashed border-missed/60 bg-amber-50/70 p-3">
                     <div className="w-10 shrink-0 text-center">
                       <div className="text-[11px] font-semibold text-missed uppercase">Wed</div>
                       <div className="text-base leading-tight font-bold text-ink">14</div>
@@ -153,7 +163,7 @@ export function Landing({ busy, error, onTry }: Props) {
                     </span>
                   </li>
 
-                  <li className="preview-moved flex items-center gap-3 rounded-2xl border-2 border-agent bg-agent-bg p-3 shadow-sm">
+                  <li className="preview-moved flex items-center gap-3 rounded-lg border border-agent bg-agent-bg p-3 shadow-sm">
                     <div className="w-10 shrink-0 text-center">
                       <div className="text-[11px] font-semibold text-agent uppercase">Fri</div>
                       <div className="text-base leading-tight font-bold text-ink">16</div>
@@ -172,7 +182,7 @@ export function Landing({ busy, error, onTry }: Props) {
                     </span>
                   </li>
 
-                  <li className="flex items-center gap-3 rounded-2xl border border-stone-200 bg-white p-3">
+                  <li className="flex items-center gap-3 rounded-lg border border-stone-200 bg-white p-3">
                     <div className="w-10 shrink-0 text-center">
                       <div className="text-[11px] font-semibold text-stone-500 uppercase">Sun</div>
                       <div className="text-base leading-tight font-bold text-ink">18</div>
@@ -188,7 +198,7 @@ export function Landing({ busy, error, onTry }: Props) {
                   </li>
                 </ol>
 
-                <div className="mt-4 rounded-2xl border border-indigo-200/80 bg-agent-bg p-3.5">
+                <div className="mt-4 rounded-xl border border-indigo-200/80 bg-agent-bg p-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-bold tracking-wide text-agent uppercase">Agent proposal</span>
                     <span className="inline-flex flex-wrap items-center gap-1.5 text-xs">
@@ -214,26 +224,25 @@ export function Landing({ busy, error, onTry }: Props) {
           </div>
         </section>
 
-        <section id="how-it-works" className="border-y border-stone-200/80 bg-white/75 py-16 lg:py-20">
+        <section id="how-it-works" className="border-t border-stone-200/80 bg-white py-20 lg:py-28">
           <div className="mx-auto max-w-6xl px-4 sm:px-8">
             <div className="max-w-2xl">
               <p className="text-xs font-bold tracking-widest text-primary uppercase">How it works</p>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">Notice, Propose, Approve</h2>
+              <h2 className="mt-2 text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-4xl">
+                Notice. Propose. Approve.
+              </h2>
             </div>
 
-            <ol className="mt-8 grid gap-5 md:grid-cols-3">
+            <ol className="mt-12 grid gap-8 md:grid-cols-3">
               {STEPS.map((step) => (
-                <li
-                  key={step.number}
-                  className="flex flex-col gap-3 rounded-3xl border border-stone-200/90 bg-bg p-6 shadow-xs"
-                >
+                <li key={step.number} className="flex flex-col gap-3 border-t border-stone-200 pt-5">
                   <span
-                    className={`inline-flex w-fit items-center rounded-xl border px-2.5 py-1 text-xs font-bold tracking-wider ${step.tone}`}
+                    className={`inline-flex w-fit items-center rounded-lg border px-2.5 py-1 text-xs font-bold tracking-wider ${step.tone}`}
                   >
                     {step.number}
                   </span>
-                  <h3 className="text-xl font-bold text-ink">{step.title}</h3>
-                  <p className="text-sm leading-relaxed text-stone-600">{step.description}</p>
+                  <h3 className="text-base font-semibold text-ink">{step.title}</h3>
+                  <p className="text-[15px] leading-relaxed text-stone-600">{step.description}</p>
                 </li>
               ))}
             </ol>

@@ -68,7 +68,7 @@ function StepBadge({ visual }: { visual: StepVisual }) {
 }
 
 export function AgentTimeline({ item, activeProposalId, busy, onDecide }: Props) {
-  const { step, progressText, peerNames, visibleChanges, proposal, oldTitles, replyText, errorText, decision } = item;
+  const { step, progressText, visibleChanges, proposal, oldTitles, replyText, errorText, decision } = item;
 
   const hasChanges = Boolean(proposal && proposal.changes.length > 0);
   const shownChanges = proposal ? proposal.changes.slice(0, step >= 3 ? proposal.changes.length : visibleChanges) : [];
@@ -98,7 +98,7 @@ export function AgentTimeline({ item, activeProposalId, busy, onDecide }: Props)
   return (
     <article
       aria-label="Agent check-in timeline"
-      className="rounded-2xl border border-indigo-200/80 bg-white p-3.5 shadow-xs"
+      className="msg-in rounded-xl border border-indigo-200/80 bg-white p-3.5 shadow-xs"
     >
       <div className="flex items-center justify-between gap-2 border-b border-stone-100 pb-2">
         <span className="text-[11px] font-bold tracking-wider text-agent uppercase">Agent check-in</span>
@@ -136,7 +136,7 @@ export function AgentTimeline({ item, activeProposalId, busy, onDecide }: Props)
             <p className={`text-xs font-bold ${step < 1 ? "text-stone-400" : "text-ink"}`}>Finding people like you</p>
             {step >= 2 ? (
               <p className="mt-0.5 text-xs font-medium text-stone-700">
-                {peerNames.length > 0 ? `${peerNames.join(", ")} (seeded examples)` : "Seeded recovery examples"}
+                Matching your profile with seeded example people
               </p>
             ) : step === 1 ? (
               <p className="mt-0.5 text-xs text-stone-500">Matching recovery stories...</p>
@@ -170,7 +170,7 @@ export function AgentTimeline({ item, activeProposalId, busy, onDecide }: Props)
                   return (
                     <li
                       key={c.event_id}
-                      className="rounded-xl border border-dashed border-agent/50 bg-agent-bg/60 px-2.5 py-2"
+                      className="msg-in rounded-lg border border-agent/20 bg-agent-bg/50 px-2.5 py-2"
                     >
                       <div className="text-xs font-semibold text-ink">
                         {c.title}
@@ -213,15 +213,15 @@ export function AgentTimeline({ item, activeProposalId, busy, onDecide }: Props)
             ) : null}
 
             {isLivePending && proposal && (
-              <div className="mt-2 rounded-xl border-2 border-agent/40 bg-agent-bg/65 p-3">
-                <p className="text-xs leading-relaxed font-medium text-agent">{proposal.summary}</p>
+              <div className="mt-2 rounded-xl border border-agent/25 bg-white p-3.5 shadow-card">
+                <p className="text-[13px] leading-relaxed text-ink">{proposal.summary}</p>
                 <p className="mt-2 text-[11px] font-medium text-stone-600">Nothing changes until you approve.</p>
                 <div className="mt-2.5 flex flex-wrap gap-2">
                   <button
                     type="button"
                     onClick={() => onDecide("reject")}
                     disabled={busy !== null}
-                    className="flex-1 rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-ink transition hover:bg-stone-50 disabled:opacity-60"
+                    className="flex-1 rounded-lg border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-ink transition hover:bg-stone-50 disabled:opacity-60"
                   >
                     Reject
                   </button>
@@ -230,7 +230,7 @@ export function AgentTimeline({ item, activeProposalId, busy, onDecide }: Props)
                     onClick={() => onDecide("approve")}
                     disabled={busy !== null}
                     aria-label={busy === "decide" ? "Approve new week (saving)" : "Approve new week"}
-                    className="flex-[1.6] rounded-xl bg-primary px-3 py-2 text-xs font-semibold text-white transition hover:bg-teal-800 disabled:opacity-60"
+                    className="flex-[1.6] rounded-lg bg-primary px-3 py-2.5 text-sm font-semibold text-white shadow-sm shadow-teal-900/20 transition hover:bg-teal-800 active:scale-[0.98] disabled:opacity-60"
                   >
                     {busy === "decide" ? "Approve new week..." : "Approve new week"}
                   </button>

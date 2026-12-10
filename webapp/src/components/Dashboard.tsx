@@ -311,7 +311,7 @@ export function Dashboard({
               <button
                 type="button"
                 onClick={() => setMobileChatOpen(true)}
-                className={`inline-flex items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-xs font-semibold ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold ${
                   state.proposal
                     ? "bg-agent text-white"
                     : "border border-indigo-200 bg-agent-bg text-agent"
@@ -326,7 +326,7 @@ export function Dashboard({
               type="button"
               onClick={onRestart}
               disabled={busy !== null || starting}
-              className="rounded-xl border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-600 transition hover:border-stone-300 hover:text-ink disabled:opacity-60 sm:px-3"
+              className="rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-600 transition hover:border-stone-300 hover:text-ink disabled:opacity-60 sm:px-3"
             >
               {starting ? "Resetting..." : "Reset demo"}
             </button>
@@ -354,7 +354,7 @@ export function Dashboard({
             type="button"
             onClick={onRestart}
             disabled={busy !== null || starting}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-600 transition hover:border-stone-300 hover:text-ink disabled:opacity-60"
+            className="flex w-full items-center justify-center gap-2 rounded-lg border border-stone-200 bg-white px-3 py-2 text-xs font-semibold text-stone-600 transition hover:border-stone-300 hover:text-ink disabled:opacity-60"
           >
             <svg
               viewBox="0 0 24 24"
@@ -391,7 +391,7 @@ export function Dashboard({
               onSelectGoal={handleSelectGoal}
             />
 
-            <div className="grid gap-4 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:grid-cols-1 xl:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
+            <div className="flex flex-col gap-4">
               <div className="min-w-0 space-y-4">
                 <GoalsSection
                   goals={allGoals}
@@ -408,10 +408,10 @@ export function Dashboard({
                 />
               </div>
 
-                <div className="min-w-0 space-y-4">
+                <div className="order-first min-w-0 space-y-4">
                   <section aria-labelledby="tracker-heading" className="space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h2 id="tracker-heading" className="text-xs font-bold tracking-wider text-stone-500 uppercase">
+                      <h2 id="tracker-heading" className="text-[13px] font-semibold text-ink">
                         {activeEntry.trackingType === "reps"
                           ? `Reps tracker · ${activeEntry.goal.title}`
                           : activeEntry.trackingType === "steps"
@@ -457,7 +457,7 @@ export function Dashboard({
                             type="button"
                             onClick={() => setShowLogProgress((open) => !open)}
                             aria-expanded={showLogProgress}
-                            className="rounded-xl bg-primary px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-teal-800"
+                            className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-teal-800"
                           >
                             {showLogProgress ? "Close" : "Log progress"}
                           </button>
@@ -468,7 +468,7 @@ export function Dashboard({
                     {activeEntry.trackingType === "sessions" && showLogProgress && (
                       <form
                         onSubmit={handleLogProgress}
-                        className="rounded-2xl border border-done/35 bg-white p-3.5 shadow-xs"
+                        className="rounded-xl border border-done/35 bg-white p-3.5 shadow-xs"
                       >
                         <p className="text-sm font-bold text-ink">Log completed session</p>
                         <div className="mt-2.5 grid gap-2.5 sm:grid-cols-2">
@@ -483,7 +483,7 @@ export function Dashboard({
                               value={logTitle}
                               onChange={(e) => setLogTitle(e.target.value)}
                               placeholder="e.g. Easy run, 5 km"
-                              className="mt-1 w-full rounded-xl border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
+                              className="mt-1 w-full rounded-lg border border-stone-300 bg-bg px-3 py-2 text-sm text-ink placeholder:text-stone-400"
                             />
                           </div>
                           <div>
@@ -496,7 +496,7 @@ export function Dashboard({
                               required
                               value={logDate}
                               onChange={(e) => setLogDate(e.target.value)}
-                              className="mt-1 w-full rounded-xl border border-stone-300 bg-bg px-3 py-2 text-sm text-ink"
+                              className="mt-1 w-full rounded-lg border border-stone-300 bg-bg px-3 py-2 text-sm text-ink"
                             />
                           </div>
                         </div>
@@ -504,13 +504,13 @@ export function Dashboard({
                           <button
                             type="button"
                             onClick={() => setShowLogProgress(false)}
-                            className="rounded-xl border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-700"
+                            className="rounded-lg border border-stone-300 px-3 py-1.5 text-xs font-semibold text-stone-700"
                           >
                             Cancel
                           </button>
                           <button
                             type="submit"
-                            className="rounded-xl bg-done px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-green-800"
+                            className="rounded-lg bg-done px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-green-800"
                           >
                             Save session
                           </button>
@@ -521,7 +521,7 @@ export function Dashboard({
                     {error && (
                       <p
                         role="alert"
-                        className="rounded-2xl border border-missed bg-amber-50 px-4 py-3 text-sm font-medium text-missed"
+                        className="rounded-xl border border-missed bg-amber-50 px-4 py-3 text-sm font-medium text-missed"
                       >
                         {error}
                       </p>
@@ -559,7 +559,7 @@ export function Dashboard({
                         onToggle={handleToggle}
                       />
                     ) : (
-                      <div className="rounded-2xl border border-dashed border-stone-300 bg-white/70 p-6 text-center">
+                      <div className="rounded-xl border border-dashed border-stone-300 bg-white/70 p-6 text-center">
                         <p className="text-sm font-medium text-stone-700">No sessions recorded for this goal yet.</p>
                         <p className="mt-1 text-xs text-stone-500">
                           Tap Log progress to record a completed session.
@@ -607,7 +607,7 @@ export function Dashboard({
             <button
               type="button"
               onClick={() => setMobileChatOpen(true)}
-              className={`flex-1 rounded-2xl py-3 text-sm font-semibold text-white shadow-md ${
+              className={`flex-1 rounded-lg py-3 text-sm font-semibold text-white shadow-md ${
                 state.proposal || busy === "checkin" ? "bg-agent" : "bg-primary"
               }`}
             >

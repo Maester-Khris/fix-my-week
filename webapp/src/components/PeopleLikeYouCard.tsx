@@ -11,13 +11,13 @@ export function PeopleLikeYouCard({ peers, compact = false, onOpenProfile, onRef
   return (
     <section
       aria-labelledby={compact ? "people-dashboard-heading" : "people-profile-heading"}
-      className="space-y-2.5 rounded-2xl border border-stone-200 bg-white p-3.5 shadow-xs sm:p-4"
+      className="space-y-2.5 rounded-xl border border-stone-200 bg-white p-3.5 shadow-xs sm:p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h2
             id={compact ? "people-dashboard-heading" : "people-profile-heading"}
-            className="text-xs font-bold tracking-wider text-stone-500 uppercase"
+            className="text-[13px] font-semibold text-ink"
           >
             People like you
           </h2>
