@@ -17,8 +17,11 @@ import agent
 import db
 from core import (
     TZ,
+    ChatHistory,
+    ChatRequest,
     MessageResponse,
     Owner,
+    Peers,
     ProposalAction,
     State,
     TryResponse,
@@ -30,6 +33,7 @@ from embeddings import embed, profile_text
 log = logging.getLogger(__name__)
 
 RUNS_PER_GUEST = 5
+CHATS_PER_GUEST = 10
 RUNS_PER_DAY = int(os.environ.get("DAILY_RUN_CAP", "200"))
 RATE_LIMIT_MAX = 60
 RATE_LIMIT_WINDOW = 600.0
@@ -162,23 +166,24 @@ def check_event(event_id: UUID, owner: Owner = Depends(current_owner)) -> State:
     return load_state(owner.goal_id)
 
 
-def reserve_run(owner: Owner) -> UUID:
+def reserve_run(owner: Owner, trigger: str = "checkin") -> UUID:
     """Count and record the run under one lock, so parallel requests cannot pass the caps."""
     with db.pool.connection() as conn, conn.transaction():
         conn.execute("select pg_advisory_xact_lock(hashtext('agent_runs'))")
         counts = conn.execute(
-            """select count(*) filter (where g.profile_id = %s) as mine,
+            """select count(*) filter (where g.profile_id = %s and r.trigger = %s) as mine,
                       count(*) filter (where r.created_at > now() - interval '1 day') as today
                  from agent_runs r join goals g on g.id = r.goal_id""",
-            (owner.profile_id,),
+            (owner.profile_id, trigger),
         ).fetchone()
-        if counts["mine"] >= RUNS_PER_GUEST:
-            raise HTTPException(429, "You have used all your check-ins.")
+        limit, what = (CHATS_PER_GUEST, "chat messages") if trigger == "chat" else (RUNS_PER_GUEST, "check-ins")
+        if counts["mine"] >= limit:
+            raise HTTPException(429, f"You have used all your {what}.")
         if counts["today"] >= RUNS_PER_DAY:
             raise HTTPException(429, "The demo has reached today's limit. Try again tomorrow.")
         return conn.execute(
-            "insert into agent_runs (goal_id, trigger) values (%s, 'checkin') returning id",
-            (owner.goal_id,),
+            "insert into agent_runs (goal_id, trigger) values (%s, %s) returning id",
+            (owner.goal_id, trigger),
         ).fetchone()["id"]
 
 
@@ -198,6 +203,38 @@ def checkin(owner: Owner = Depends(current_owner)) -> MessageResponse:
         raise HTTPException(502, "The agent could not finish. Please try again.") from None
     finish_run(run_id, message)
     return MessageResponse(message=message, **load_state(owner.goal_id).model_dump())
+
+
+@app.post("/api/chat", dependencies=[Depends(rate_limit("chat"))])
+def chat(body: ChatRequest, owner: Owner = Depends(current_owner)) -> MessageResponse:
+    run_id = reserve_run(owner, "chat")
+    try:
+        message = agent.run_chat(owner.goal_id, body.text)
+    except Exception as e:
+        log.exception("chat failed")
+        finish_run(run_id, f"error: {type(e).__name__}")
+        raise HTTPException(502, "The agent could not finish. Please try again.") from None
+    finish_run(run_id, message)
+    return MessageResponse(message=message, **load_state(owner.goal_id).model_dump())
+
+
+@app.get("/api/chat")
+def get_chat(owner: Owner = Depends(current_owner)) -> ChatHistory:
+    return ChatHistory(messages=agent.chat_history(owner.goal_id))
+
+
+@app.get("/api/peers")
+def get_peers(owner: Owner = Depends(current_owner)) -> Peers:
+    with db.pool.connection() as conn:
+        rows = conn.execute(
+            """select p.name, p.bio, p.interests,
+                      coalesce(p.recovery_story, '') as "recoveryStory"
+                 from profiles p, (select embedding from profiles where id = %s) me
+                where p.is_peer and p.embedding is not null and me.embedding is not null
+                order by p.embedding <=> me.embedding limit 6""",
+            (owner.profile_id,),
+        ).fetchall()
+    return Peers(peers=rows)
 
 
 def is_stale(changes: list[dict[str, str]], now: datetime) -> bool:

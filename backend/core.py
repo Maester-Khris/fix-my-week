@@ -62,6 +62,30 @@ class MessageResponse(State):
     message: str
 
 
+class ChatRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=500)
+
+
+class ChatMessage(BaseModel):
+    role: Literal["user", "agent"]
+    text: str
+
+
+class ChatHistory(BaseModel):
+    messages: list[ChatMessage]
+
+
+class Peer(BaseModel):
+    name: str
+    bio: str
+    interests: list[str]
+    recoveryStory: str
+
+
+class Peers(BaseModel):
+    peers: list[Peer]
+
+
 class ProposalAction(BaseModel):
     action: Literal["approve", "reject"]
 

@@ -33,6 +33,17 @@ at most two short sentences, without ids.
 
 Now: {now}"""
 
+CHAT_PROMPT = """You are a coach answering this user's message. Only discuss their goal, their \
+schedule and similar people (peers); politely decline anything else in one sentence. Look up \
+facts with your tools instead of guessing, and never invent a peer.
+
+Only if the user wants sessions moved or changed, use propose_reschedule: future dates only, no \
+more than one session per day. The user approves or rejects it, so never claim anything has \
+already changed. If it returns an error, fix the changes and call it again. Reply in at most \
+three short sentences, without ids.
+
+Now: {now}"""
+
 
 class ChangeInput(BaseModel):
     event_id: str = Field(description="id of an existing session that is not done")
@@ -202,13 +213,33 @@ def usable_history(messages: list[AnyMessage]) -> list[AnyMessage]:
     return clean
 
 
+def chat_history(goal_id: UUID) -> list[dict[str, str]]:
+    """Last 30 visible messages. `.text` leaves out reasoning blocks and tool calls."""
+    saved = db.checkpointer.get_tuple({"configurable": {"thread_id": str(goal_id)}})
+    messages = saved.checkpoint["channel_values"].get("messages", []) if saved else []
+    visible = [
+        {"role": "user" if isinstance(m, HumanMessage) else "agent", "text": str(m.text).strip()}
+        for m in messages
+        if isinstance(m, (HumanMessage, AIMessage))
+    ]
+    return [m for m in visible if m["text"]][-30:]
+
+
 def run_checkin(goal_id: UUID) -> str:
+    return run_agent(goal_id, "Check in on my week.", PROMPT)
+
+
+def run_chat(goal_id: UUID, text: str) -> str:
+    return run_agent(goal_id, text, CHAT_PROMPT)
+
+
+def run_agent(goal_id: UUID, text: str, prompt: str) -> str:
     tools = build_tools(goal_id)
     model = get_model().bind_tools(tools)
 
     def call_model(state: MessagesState) -> dict[str, list[AnyMessage]]:
         now = datetime.now(TZ).strftime("%A %Y-%m-%d %H:%M, UTC offset %z (America/Toronto)")
-        system = SystemMessage(PROMPT.format(now=now))
+        system = SystemMessage(prompt.format(now=now))
         return {"messages": [model.invoke([system, *usable_history(state["messages"])])]}
 
     graph = StateGraph(MessagesState)
@@ -221,7 +252,7 @@ def run_checkin(goal_id: UUID) -> str:
 
     config = {"configurable": {"thread_id": str(goal_id)}, "recursion_limit": 12}
     try:
-        result = app.invoke({"messages": [HumanMessage("Check in on my week.")]}, config)
+        result = app.invoke({"messages": [HumanMessage(text)]}, config)
     except Exception:
         # Drop the memory so a bad checkpoint cannot break every later check-in.
         try:

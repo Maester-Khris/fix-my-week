@@ -54,6 +54,9 @@ export interface State {
 // POST /api/me                       -> State   (bearer only)
 // PUT  /api/me/phone                 PhoneRequest -> State   (bearer only)
 // POST /api/calendar/sync            CalendarSyncRequest -> CalendarSyncResponse   (bearer only)
+// POST /api/chat                     ChatRequest -> MessageResponse
+// GET  /api/chat                     -> ChatHistory
+// GET  /api/peers                    -> Peers
 // GET  /health                       -> { ok: true }   (queries the database)
 
 export type TryResponse = State & { guestId: string };
@@ -69,4 +72,13 @@ export interface CalendarSyncRequest {
 }
 export interface CalendarSyncResponse {
   synced: number;
+}
+export interface ChatRequest {
+  text: string; // 1..500
+}
+export interface ChatHistory {
+  messages: { role: "user" | "agent"; text: string }[]; // last 30
+}
+export interface Peers {
+  peers: { name: string; bio: string; interests: string[]; recoveryStory: string }[];
 }
