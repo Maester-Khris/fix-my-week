@@ -103,6 +103,84 @@ dialog.sheet::backdrop {
   animation: rise-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+@keyframes glow-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate3d(12px, -10px, 0) scale(1.06);
+    opacity: 1;
+  }
+}
+
+.hero-glow-mint {
+  animation: glow-drift 9s ease-in-out infinite;
+}
+
+.hero-glow-indigo {
+  animation: glow-drift 11s ease-in-out infinite reverse;
+}
+
+@keyframes mockup-shift {
+  0%,
+  100% {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgb(15 35 30 / 0.06);
+  }
+  50% {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px -10px rgb(67 56 202 / 0.32);
+  }
+}
+
+.mockup-moved-card {
+  animation: mockup-shift 3.6s ease-in-out infinite;
+}
+
+@keyframes mockup-missed-fade {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+.mockup-missed-card {
+  animation: mockup-missed-fade 3.6s ease-in-out infinite;
+}
+
+@keyframes approve-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(11 107 88 / 0.45);
+  }
+  60% {
+    box-shadow: 0 0 0 6px rgb(11 107 88 / 0);
+  }
+}
+
+.mockup-approve-pill {
+  animation: approve-ring 2.8s ease-out infinite;
+}
+
+@keyframes flow-step {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(2px);
+  }
+}
+
+.mockup-arrow-bounce {
+  animation: flow-step 2s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   dialog.sheet[open] {
     animation: none;
@@ -114,6 +192,15 @@ dialog.sheet::backdrop {
 
   .msg-in,
   .proposal-in {
+    animation: none;
+  }
+
+  .hero-glow-mint,
+  .hero-glow-indigo,
+  .mockup-moved-card,
+  .mockup-missed-card,
+  .mockup-approve-pill,
+  .mockup-arrow-bounce {
     animation: none;
   }
 }
