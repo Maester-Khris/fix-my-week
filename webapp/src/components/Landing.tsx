@@ -547,7 +547,6 @@ export function Landing({ busy, error, onTry, onSignIn }: Props) {
         <div className="mx-auto flex w-full max-w-6xl flex-col items-start justify-between gap-4 px-4 py-8 text-sm text-stone-600 sm:flex-row sm:items-center sm:px-8">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <img src="/logo.svg" alt="ReBound" className="h-6 w-auto" />
-            <span className="font-bold text-ink">ReBound</span>
             <span>Nothing changes without your approval. No sign-up required.</span>
           </div>
           <button
