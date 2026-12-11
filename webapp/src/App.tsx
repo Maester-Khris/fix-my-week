@@ -55,7 +55,7 @@ export function App() {
   // authEnabled: wait for the stored or just-redirected session before choosing a screen.
   const [loading, setLoading] = useState(() => authEnabled || guest.get() !== null);
   const [signedIn, setSignedIn] = useState(false);
-  const [home, setHome] = useState(false);
+  const [home, setHome] = useState(true);
   const [starting, setStarting] = useState(false);
   const [busy, setBusy] = useState<Busy>(null);
   const [error, setError] = useState<string | null>(null);
